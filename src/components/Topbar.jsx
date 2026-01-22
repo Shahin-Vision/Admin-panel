@@ -38,8 +38,8 @@ export default function Topbar({ onMenuClick }) {
         <button className="menu-btn" onClick={onMenuClick}>
           <i className="bi bi-list"></i>
         </button>
-        <h4 className="brand">CRM</h4>
       </div>
+        <h4 className="brand">CRM</h4>
 
       <div className="topbar-right">
         <div className="search-box">

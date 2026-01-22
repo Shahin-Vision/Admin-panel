@@ -24,6 +24,7 @@
   font-size: 24px;
   font-weight: 600;
   white-space: nowrap;
+  margin-right: auto;
 }
 
 /* ================= RIGHT SECTION ================= */
@@ -111,7 +112,9 @@
   }
 
   .brand{
-    margin-left: 50px;
+    margin-right: auto;
+    margin-top: 10px;
+    
   }
 
   .menu-btn {

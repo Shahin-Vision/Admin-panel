@@ -1,21 +1,31 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { findUserByEmail } from "../api/authService";
 
 export default function ForgotPassword() {
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
+  const [type, setType] = useState("");
 
   const submit = (e) => {
     e.preventDefault();
 
-    // demo logic (replace with backend later)
-    const users = JSON.parse(localStorage.getItem("users")) || [];
-    const user = users.find((u) => u.email === email);
+    const cleanEmail = email.trim().toLowerCase();
+
+    if (!cleanEmail) {
+      setType("error");
+      setMessage("Please enter your email");
+      return;
+    }
+
+    const user = findUserByEmail(cleanEmail);
 
     if (!user) {
+      setType("error");
       setMessage("Email not registered");
     } else {
-      setMessage("Password reset link sent to your email (demo)");
+      setType("success");
+      setMessage("Reset link sent successfully. Check your email 📧");
     }
   };
 
@@ -24,14 +34,25 @@ export default function ForgotPassword() {
       <div className="auth-card p-4" style={{ width: 360 }}>
         <h4 className="text-center mb-3">Forgot Password</h4>
 
-        {message && <div className="alert alert-info">{message}</div>}
+        {message && (
+          <div
+            className={`alert ${
+              type === "success" ? "alert-success" : "alert-danger"
+            }`}
+          >
+            {message}
+          </div>
+        )}
 
         <input
           type="email"
           className="form-control auth-input mb-3"
           placeholder="Enter your email"
           value={email}
-          onChange={(e) => setEmail(e.target.value)}
+          onChange={(e) => {
+            setEmail(e.target.value);
+            setMessage("");
+          }}
         />
 
         <button className="btn auth-btn w-100" onClick={submit}>

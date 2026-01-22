@@ -4,6 +4,14 @@ const getUsers = () => {
   return JSON.parse(localStorage.getItem(USERS_KEY)) || [];
 };
 
+export const findUserByEmail = (email) => {
+  const users = getUsers();
+  const cleanEmail = email.trim().toLowerCase();
+
+  return users.find((u) => u.email === cleanEmail);
+};
+
+
 const saveUsers = (users) => {
   localStorage.setItem(USERS_KEY, JSON.stringify(users));
 };

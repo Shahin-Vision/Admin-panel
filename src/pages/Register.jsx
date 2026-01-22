@@ -14,9 +14,9 @@ export default function Register() {
     phone: "",
     company: "",
     industry: "",
-    country: "",
     password: "",
     confirmPassword: "",
+    country: "",
   });
 
   const submit = (e) => {
@@ -118,17 +118,6 @@ export default function Register() {
 
           <div className="col-md-6">
             <input
-              className="form-control auth-input"
-              placeholder="Country / Region"
-              value={form.country}
-              onChange={(e) =>
-                setForm({ ...form, country: e.target.value })
-              }
-            />
-          </div>
-
-          <div className="col-md-6">
-            <input
               type="password"
               className="form-control auth-input"
               placeholder="Password"
@@ -147,6 +136,17 @@ export default function Register() {
               value={form.confirmPassword}
               onChange={(e) =>
                 setForm({ ...form, confirmPassword: e.target.value })
+              }
+            />
+          </div>
+
+           <div className="col-md-6">
+            <input
+              className="form-control auth-input"
+              placeholder="Country / Region"
+              value={form.country}
+              onChange={(e) =>
+                setForm({ ...form, country: e.target.value })
               }
             />
           </div>
