@@ -118,7 +118,7 @@
 }
 
 .sales-card {
-  height: 400px;          /* REQUIRED */
+  height: 400px;         
   display: flex;
   flex-direction: column;
 }
@@ -129,8 +129,8 @@
 
 /* THIS IS THE MOST IMPORTANT PART */
 .sales-chart {
-  flex: 1;               /* REQUIRED */
-  min-height: 335px;     /* SAFETY */
+  flex: 1;              
+  min-height: 335px;     
   padding: 0 18px 20px;
 }
 
@@ -185,7 +185,7 @@
 ======================= */
 .conversion-card {
   padding: 24px 26px;
-  height: 360px;              /* 🔥 SAME AS SALES CARD */
+  height: 360px;             
 }
 
 .conversion-title {
@@ -219,7 +219,7 @@
 
 /* Track */
 .conversion-track {
-  height: 6px;               /* 🔥 thinner like Figma */
+  height: 6px;               
   background: #e5e7eb;
   border-radius: 999px;
   margin-top: 8px;
