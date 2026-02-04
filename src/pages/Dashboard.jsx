@@ -19,18 +19,18 @@ export default function Dashboard() {
   return (
     <>
       <div className="dashboard">
-        {/* SIDEBAR */}
+
         <Sidebar
           open={sidebarOpen}
           onClose={() => setSidebarOpen(false)}
         />
 
         <div className="main-content">
-          {/* TOPBAR */}
+
           <Topbar onMenuClick={() => setSidebarOpen(true)} />
 
           <div className="container-fluid px-4">
-            {/* STATS */}
+
             <div className="row g-4 mt-2">
               <div className="col-xl-3 col-lg-6 col-md-6 col-sm-12">
                 <StatCard
@@ -91,7 +91,7 @@ export default function Dashboard() {
               </div>
             </div>
 
-            {/* MIDDLE */}
+
             <div className="row g-4 mt-4">
               <div className="col-md-3">
                 <ConversionCard />
@@ -113,7 +113,7 @@ export default function Dashboard() {
               </div>
             </div>
 
-            {/* TABLE */}
+
             <div className="row mt-4">
               <div className="col-12">
                 <TeamTable />

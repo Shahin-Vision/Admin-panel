@@ -1,0 +1,151 @@
+/* Components CSS - Global styles for CRM components */
+
+/* Modal Backdrop */
+.modal.show {
+  display: block !important;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+/* Modal Animations */
+.modal-content {
+  animation: modalSlideIn 0.3s ease;
+}
+
+@keyframes modalSlideIn {
+  from {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Card Hover Effects */
+.card {
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Table Styles */
+.table-hover tbody tr:hover {
+  background-color: rgba(91, 92, 226, 0.05);
+}
+
+.table th {
+  font-weight: 600;
+  color: #374151;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+/* Button Transitions */
+.btn {
+  transition: all 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+/* Badge Styles */
+.badge {
+  font-weight: 500;
+  padding: 0.4em 0.8em;
+}
+
+/* Form Inputs */
+.form-control:focus,
+.form-select:focus {
+  border-color: #5b5ce2;
+  box-shadow: 0 0 0 0.2rem rgba(91, 92, 226, 0.25);
+}
+
+/* Navigation Tabs */
+.nav-tabs .nav-link {
+  color: #6b7280;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 0.75rem 1rem;
+  font-weight: 500;
+}
+
+.nav-tabs .nav-link:hover {
+  color: #5b5ce2;
+  border-color: transparent;
+}
+
+.nav-tabs .nav-link.active {
+  color: #5b5ce2;
+  border-color: transparent;
+  border-bottom: 2px solid #5b5ce2;
+  background-color: transparent;
+}
+
+/* Scrollbar Styles */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a1a1a1;
+}
+
+/* Empty State Styles */
+.text-center.py-5 {
+  color: #9ca3af;
+}
+
+/* Activity Cards */
+.card.p-3.mb-3.border {
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.card.p-3.mb-3.border:hover {
+  border-color: #5b5ce2 !important;
+}
+
+/* Lead Status Badges */
+.badge.bg-primary {
+  background: linear-gradient(135deg, #5b5ce2, #7a6ff0) !important;
+}
+
+/* Dashed Border for Drag & Drop */
+.border-dashed {
+  border-style: dashed !important;
+  border-color: #d1d5db !important;
+}
+
+/* Slide-in from Right Animation */
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Modal Right Panel */
+.modal-container {
+  animation: slideInRight 0.3s ease;
+}

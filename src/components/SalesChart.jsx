@@ -21,19 +21,19 @@ export default function SalesChart() {
     <ResponsiveContainer width="100%" height={280}>
       <BarChart
         data={data}
-        barGap={-40}               
+        barGap={-40}
         barCategoryGap={32}
         margin={{ top: 20, right: 10, left: 10, bottom: 10 }}
       >
-        {/* ===== DEFINITIONS ===== */}
+
         <defs>
-          {/* Front bar gradient */}
+
           <linearGradient id="frontGradient" x1="0" y1="0" x2="0" y2="1">
             <stop offset="38%" stopColor="#8061DB61" />
             <stop offset="94%" stopColor="#8061DBF0" />
           </linearGradient>
 
-          {/* Back bar vertical stripes */}
+
           <pattern
             id="stripePattern"
             width="6"
@@ -52,7 +52,7 @@ export default function SalesChart() {
           </pattern>
         </defs>
 
-        {/* ===== AXES ===== */}
+
         <XAxis
           dataKey="month"
           axisLine={false}
@@ -70,7 +70,7 @@ export default function SalesChart() {
           width={50}
         />
 
-        {/* ===== BACK BAR ===== */}
+
         <Bar
           dataKey="back"
           fill="url(#stripePattern)"
@@ -78,7 +78,7 @@ export default function SalesChart() {
           radius={[4, 4, 1, 1]}
         />
 
-        {/* ===== FRONT BAR ===== */}
+
         <Bar
           dataKey="front"
           fill="url(#frontGradient)"
