@@ -1,0 +1,678 @@
+/* =======================
+   LAYOUT
+======================= */
+.dashboard {
+  display: flex;
+  background: #f6f7fb;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* =======================
+   TOPBAR
+======================= */
+.topbar {
+  background: #ffffff;
+  padding: 14px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* =======================
+   STATS GRID (IMPORTANT)
+======================= */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-top: 20px;
+}
+
+/* =======================
+   STAT CARD (MODEL MATCH)
+======================= */
+.stat-card {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 22px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 120px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+}
+
+.stat-title {
+  font-size: 14px;
+  color: #8a8fa3;
+  margin-bottom: 6px;
+}
+
+.stat-value {
+  font-size: 28px;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.stat-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stat-icon i {
+  font-size: 22px;
+  color: #ffffff;
+}
+
+/* Sales header layout */
+.sales-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Monthly dropdown style */
+.sales-filter {
+  background: #f6f7fb;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 13px;
+  color: #374151;
+  cursor: pointer;
+}
+
+/* =========================
+   SALES DROPDOWN (MODEL)
+========================= */
+
+.sales-dropdown {
+  position: relative;
+}
+
+.sales-dropdown select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+
+  padding: 8px 36px 8px 14px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #6b7280;
+
+  cursor: pointer;
+  outline: none;
+}
+
+.sales-card {
+  height: 400px;
+  display: flex;
+  flex-direction: column;
+}
+
+.sales-header {
+  flex-shrink: 0;
+}
+
+/* THIS IS THE MOST IMPORTANT PART */
+.sales-chart {
+  flex: 1;
+  min-height: 335px;
+  padding: 0 18px 20px;
+}
+
+
+/* Custom arrow */
+.sales-dropdown::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  width: 6px;
+  height: 6px;
+  border-right: 2px solid #9ca3af;
+  border-bottom: 2px solid #9ca3af;
+  transform: translateY(-50%) rotate(45deg);
+  pointer-events: none;
+}
+
+
+/* =======================
+   GENERAL CARD
+======================= */
+.card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+}
+
+/* =======================
+   CONVERSION BARS
+======================= */
+.progress-row {
+  margin-top: 14px;
+  font-size: 13px;
+}
+
+.progress-bg {
+  height: 6px;
+  background: #e9ecef;
+  border-radius: 6px;
+  margin-top: 6px;
+}
+
+.progress-bg div {
+  height: 100%;
+  border-radius: 6px;
+}
+
+/* =======================
+   CONVERSION CARD (FIGMA)
+======================= */
+.conversion-card {
+  padding: 24px 26px;
+  height: 360px;
+}
+
+.conversion-title {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  color: #0f172a;
+}
+
+.conversion-row {
+  margin-bottom: 18px;
+}
+
+.conversion-row span {
+  font-size: 13px;
+  font-weight: 500;
+  color: #334155;
+}
+
+.main-content {
+  margin-left: 90px;
+  padding-top: 60px;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  /* Enable vertical scrolling */
+  overflow-x: hidden;
+}
+
+@media (max-width: 900px) {
+  .main-content {
+    margin-left: 0;
+  }
+}
+
+
+/* Track */
+.conversion-track {
+  height: 6px;
+  background: #e5e7eb;
+  border-radius: 999px;
+  margin-top: 8px;
+  overflow: hidden;
+}
+
+/* Fill */
+.conversion-fill {
+  height: 100%;
+  border-radius: 999px;
+}
+
+.dark-mode .sales-header h6 {
+  color: var(--text-primary);
+}
+
+.sales-filter {
+  color: #64748b;
+}
+
+.dark-mode .sales-filter,
+.dark-mode .sales-filter .MuiSelect-select {
+  color: var(--text-primary) !important;
+}
+
+/* =======================
+   LEADS PAGE STYLES
+======================= */
+.leads-title {
+  color: #0f172a;
+  font-weight: 700;
+}
+
+.text-secondary-custom {
+  color: #64748b;
+}
+
+.dark-mode .text-secondary-custom {
+  color: var(--text-primary) !important;
+}
+
+.btn-import-custom {
+  background: #f1f5f9;
+  color: #475569;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 8px 16px;
+}
+
+.leads-filter-card {
+  background: #f8fafc;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+}
+
+/* Dark Mode Overrides for Leads */
+.dark-mode .leads-title {
+  color: var(--text-primary);
+}
+
+.dark-mode .th-header {
+  color: #94a3b8 !important;
+}
+
+.dark-mode .text-secondary-custom {
+  color: var(--text-secondary);
+}
+
+.dark-mode .btn-import-custom {
+  background: var(--bg-input);
+  color: var(--text-primary);
+  border-color: var(--border-color);
+}
+
+.dark-mode .leads-filter-card {
+  background: var(--bg-card);
+  border-color: var(--border-color);
+}
+
+.dark-mode .leads-table thead {
+  background: var(--table-header-bg) !important;
+}
+
+.dark-mode .leads-table td {
+  background-color: var(--bg-card) !important;
+  color: var(--text-primary) !important;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.dark-mode .leads-table tr:hover td {
+  background-color: var(--table-row-hover);
+}
+
+.dark-mode .leads-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+}
+
+
+/* =======================
+   TABLE
+======================= */
+.team-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 10px;
+}
+
+.export-btn {
+  border: 1px solid #6c63ff;
+  color: #6c63ff;
+  background: transparent;
+  padding: 6px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* =======================
+   LEAD DETAILS PAGE STYLES
+======================= */
+.lead-profile-card {
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  border-radius: 16px;
+}
+
+.lead-profile-name {
+  color: #1e293b;
+}
+
+.lead-profile-section-title {
+  color: #475569;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.lead-profile-label {
+  color: #94a3b8;
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+.lead-profile-value {
+  color: #334155;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.activity-section-title {
+  color: #0f172a;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.search-icon-group {
+  background-color: #ffffff;
+  border-right: none;
+}
+
+/* Dark Mode Overrides for Lead Details */
+.dark-mode .lead-profile-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+}
+
+.dark-mode .lead-profile-name {
+  color: var(--text-primary);
+}
+
+.dark-mode .lead-profile-section-title {
+  color: var(--text-secondary);
+}
+
+.dark-mode .lead-profile-label {
+  color: var(--text-secondary);
+}
+
+.dark-mode .lead-profile-value {
+  color: var(--text-primary);
+}
+
+.dark-mode .activity-section-title {
+  color: var(--text-primary);
+}
+
+.dark-mode .search-icon-group {
+  background-color: var(--bg-input);
+  border-color: var(--border-color);
+  color: var(--text-primary);
+}
+
+.dark-mode .nav-tabs .nav-link {
+  color: var(--text-secondary);
+}
+
+.dark-mode .nav-tabs .nav-link.active {
+  color: #6366f1;
+  background-color: transparent;
+  border-bottom-color: #6366f1;
+}
+
+.dark-mode .card.border {
+  border-color: var(--border-color) !important;
+  background-color: var(--bg-card);
+}
+
+.dark-mode .text-muted {
+  color: #94a3b8 !important;
+}
+
+.dark-mode strong {
+  color: var(--text-primary);
+}
+
+/* =======================
+   RESPONSIVE LAYOUT HELPERS
+======================= */
+.dashboard-wrapper {
+  height: 100vh;
+  overflow: hidden;
+}
+
+.main-content-layout {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.content-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.table-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.table-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+}
+
+.h-100-desktop {
+  height: 100%;
+}
+
+
+/* =======================
+   RESPONSIVE
+======================= */
+@media (max-width: 1200px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard {
+    flex-direction: column;
+  }
+
+  /* Reset fixed heights for natural mobile scrolling */
+  .dashboard,
+  .dashboard-wrapper {
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .main-content,
+  .main-content-layout {
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .content-container {
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .table-card {
+    height: 500px;
+    /* Fixed height for table on mobile to allow scrolling within it, or auto? Usually better to let page scroll */
+    flex: none !important;
+  }
+
+  /* Make table horizontally scrollable */
+  .table-wrapper {
+    overflow-x: auto !important;
+    display: block !important;
+  }
+
+  .leads-table {
+    min-width: 800px;
+    /* Force minimum width to trigger scroll */
+  }
+
+  .h-100-desktop {
+    height: auto !important;
+  }
+
+  .sidebar {
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =======================
+   LEAD MODAL STYLES
+======================= */
+.modal-backdrop-custom {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.4);
+  z-index: 1050;
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 70px;
+  padding-right: 20px;
+  padding-bottom: 20px;
+}
+
+.modal-container {
+  width: 100%;
+  max-width: 600px;
+  height: calc(100vh - 90px);
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: slideInRight 0.3s ease;
+}
+
+.modal-header-custom {
+  padding: 20px 24px;
+  border-bottom: 1px solid #e5e7eb;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.modal-header-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.modal-body-custom {
+  padding: 24px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.modal-section-title {
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: #374151;
+}
+
+.modal-footer-custom {
+  padding: 16px 24px;
+  border-top: 1px solid #e5e7eb;
+  background-color: #f9fafb;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.upload-area {
+  text-align: center;
+  border-radius: 0.25rem;
+  border: 2px dashed #d1d5db;
+  padding: 24px;
+  background-color: #f9fafb;
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Dark Mode Overrides for Modal */
+.dark-mode .modal-container {
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.dark-mode .modal-header-custom {
+  border-bottom-color: var(--border-color);
+}
+
+.dark-mode .modal-header-title {
+  color: var(--text-primary);
+}
+
+.dark-mode .modal-section-title {
+  color: var(--text-secondary);
+}
+
+.dark-mode .modal-footer-custom {
+  background-color: var(--bg-card);
+  border-top-color: var(--border-color);
+}
+
+.dark-mode .upload-area {
+  background-color: var(--bg-input);
+  border-color: var(--border-color);
+}
+
+.dark-mode .upload-area i {
+  color: var(--text-secondary) !important;
+}
+
+.dark-mode .upload-area p {
+  color: var(--text-secondary) !important;
+}
+
+.dark-mode .btn-close {
+  filter: invert(1) grayscale(100%) brightness(200%);
+}
