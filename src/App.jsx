@@ -6,7 +6,6 @@ import Leads from "./pages/Leads/activity/Leads";
 import LeadsProfile from "./pages/Leads/activity/LeadsProfile";
 import ProtectedRoute from "./routes/ProtectedRoute";
 import ForgotPassword from "./pages/ForgotPassword";
-import Profile from "./pages/Profile";
 
 export default function App() {
   return (
@@ -39,14 +38,6 @@ export default function App() {
           }
         />
         <Route path="/forgot-password" element={<ForgotPassword />} />
-        <Route
-          path="/profile"
-          element={
-            <ProtectedRoute>
-              <Profile />
-            </ProtectedRoute>
-          }
-        />
       </Routes>
     </BrowserRouter>
   );

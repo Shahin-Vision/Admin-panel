@@ -8,38 +8,11 @@ export default function TeamTable() {
     { name: "Sophia Evans", active: 28, closed: 14, revenue: "$14,000", up: false },
   ];
 
-  const handleExportCSV = () => {
-    // 1. Define CSV headers
-    const headers = ["Employee,Active Deals,Closed Deals,Revenue,Status"];
-
-    // 2. Map row data to CSV string format
-    const csvRows = rows.map((row) => {
-      // Clean revenue string (remove $ and , if needed for calculation, but usually fine as string for CSV)
-      // For status, converting boolean to readable string
-      const status = row.up ? "Up" : "Down";
-      return `${row.name},${row.active},${row.closed},"${row.revenue}",${status}`;
-    });
-
-    // 3. Combine headers and rows
-    const csvContent = [headers, ...csvRows].join("\n");
-
-    // 4. Create blob and download link
-    const blob = new Blob([csvContent], { type: "text/csv" });
-    const url = window.URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "team_performance.csv";
-    a.click();
-    window.URL.revokeObjectURL(url);
-  };
-
   return (
     <div className="team-card">
       <div className="team-card-header">
         <h6>Team Performance Tracking</h6>
-        <button className="export-btn" onClick={handleExportCSV}>
-          Export CSV
-        </button>
+        <button className="export-btn">Export CSV</button>
       </div>
 
       <div className="table-wrapper">

@@ -25,7 +25,7 @@ export default function Login() {
 
   return (
     <div className="container d-flex justify-content-center align-items-center min-vh-100">
-      <div className="auth-card p-4" style={{ width: "100%", maxWidth: "400px" }}>
+      <div className="auth-card p-4" style={{ width: 400 }}>
         <h4 className="text-center mb-3">Log in</h4>
 
         {error && <div className="alert alert-danger">{error}</div>}

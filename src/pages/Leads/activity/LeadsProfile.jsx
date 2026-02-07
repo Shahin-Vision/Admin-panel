@@ -247,23 +247,25 @@ export default function LeadsProfile() {
     }
 
     return (
-        <div className="dashboard dashboard-wrapper">
+        <div className="dashboard" style={{ height: "100vh", overflow: "hidden" }}>
             <Sidebar />
 
-            <div className="main-content main-content-layout">
+            <div className="main-content" style={{ height: "100vh", display: "flex", flexDirection: "column", overflow: "hidden" }}>
                 <Topbar />
 
-                <div className="container-fluid px-4 py-3 content-container">
+                <div className="container-fluid px-4 py-3" style={{ flex: 1, overflow: "hidden" }}>
 
-                    <div className="row g-4 h-100-desktop">
+                    <div className="row g-4" style={{ height: "100%" }}>
 
 
                         <div className="col-lg-4" style={{ height: "100%" }}>
 
-                            <div className="card shadow-lg p-4 lead-profile-card" style={{
+                            <div className="card border-0 shadow-lg p-4" style={{
                                 height: "100%",
                                 display: "flex",
-                                flexDirection: "column"
+                                flexDirection: "column",
+                                background: "linear-gradient(180deg, #ffffff 0%, #f8fafc 100%)",
+                                borderRadius: "16px"
                             }}>
 
 
@@ -296,7 +298,7 @@ export default function LeadsProfile() {
                                         >
                                             {lead.name?.charAt(0)?.toUpperCase() || "?"}
                                         </div>
-                                        <h5 className="fw-bold mb-1 lead-profile-name">{lead.name}</h5>
+                                        <h5 className="fw-bold mb-1" style={{ color: "#1e293b" }}>{lead.name}</h5>
                                         <div style={{ color: "#6366f1", fontSize: "14px" }}>{lead.email}</div>
                                     </div>
 
@@ -336,13 +338,12 @@ export default function LeadsProfile() {
 
                                 <div style={{
                                     flex: 1,
-                                    background: "var(--bg-card)",
+                                    background: "#f1f5f9",
                                     borderRadius: "12px",
                                     padding: "16px",
-                                    marginBottom: "16px",
-                                    border: "1px solid var(--border-color)"
+                                    marginBottom: "16px"
                                 }}>
-                                    <h6 className="fw-bold mb-3 lead-profile-section-title">
+                                    <h6 className="fw-bold mb-3" style={{ color: "#475569", fontSize: "13px", textTransform: "uppercase", letterSpacing: "0.5px" }}>
                                         <i className="bi bi-person-vcard me-2"></i>About this lead
                                     </h6>
 
@@ -357,9 +358,9 @@ export default function LeadsProfile() {
                                             <div key={idx} className="col-6">
                                                 <div className="d-flex align-items-center gap-2 mb-1">
                                                     <i className={`bi ${item.icon}`} style={{ color: "#6366f1", fontSize: "12px" }}></i>
-                                                    <span className="lead-profile-label">{item.label}</span>
+                                                    <span style={{ color: "#94a3b8", fontSize: "11px", textTransform: "uppercase" }}>{item.label}</span>
                                                 </div>
-                                                <div className="text-truncate lead-profile-value">
+                                                <div style={{ color: "#334155", fontSize: "13px", fontWeight: "500" }} className="text-truncate">
                                                     {item.value || "-"}
                                                 </div>
                                             </div>
@@ -367,7 +368,7 @@ export default function LeadsProfile() {
                                         <div className="col-6">
                                             <div className="d-flex align-items-center gap-2 mb-1">
                                                 <i className="bi bi-flag" style={{ color: "#6366f1", fontSize: "12px" }}></i>
-                                                <span className="lead-profile-label">Status</span>
+                                                <span style={{ color: "#94a3b8", fontSize: "11px", textTransform: "uppercase" }}>Status</span>
                                             </div>
                                             <span
                                                 className="badge"
@@ -419,10 +420,10 @@ export default function LeadsProfile() {
 
 
                         <div className="col-lg-8" style={{ height: "100%", overflow: "hidden" }}>
-                            <div className="card shadow-sm p-3 border-0" style={{ height: "100%", display: "flex", flexDirection: "column" }}>
+                            <div className="card border-0 shadow-sm p-3" style={{ height: "100%", display: "flex", flexDirection: "column" }}>
                                 <div className="d-flex justify-content-between mb-3">
                                     <div className="input-group" style={{ maxWidth: 400 }}>
-                                        <span className="input-group-text search-icon-group">
+                                        <span className="input-group-text bg-white">
                                             <i className="bi bi-search"></i>
                                         </span>
                                         <input
@@ -456,12 +457,12 @@ export default function LeadsProfile() {
                                 <div style={{ flex: 1, overflowY: "auto" }}>
                                     {activeTab === "activity" && (
                                         <>
-                                            <h6 className="activity-section-title">Upcoming</h6>
+                                            <h6 className="fw-bold mb-3">Upcoming</h6>
 
                                             {upcomingTasks.map((task, index) => (
                                                 <div
                                                     key={index}
-                                                    className="card p-3 mb-3 border activity-card"
+                                                    className="card p-3 mb-3 border"
                                                 >
                                                     <div className="d-flex justify-content-between">
                                                         <div>
@@ -482,10 +483,10 @@ export default function LeadsProfile() {
                                                 </div>
                                             ))}
 
-                                            <h6 className="activity-section-title mt-4">Activity History</h6>
+                                            <h6 className="fw-bold mt-4 mb-3">Activity History</h6>
 
                                             {activities.map((a, i) => (
-                                                <div key={i} className="card p-3 mb-3 border activity-card">
+                                                <div key={i} className="card p-3 mb-3 border">
                                                     <div className="d-flex justify-content-between">
                                                         <div>
                                                             <span className="badge bg-secondary me-2">{a.type}</span>
@@ -532,7 +533,7 @@ export default function LeadsProfile() {
                                                 </div>
                                             ) : (
                                                 notes.slice().reverse().map((note) => (
-                                                    <div key={note.id} className="card p-3 mb-3 border activity-card">
+                                                    <div key={note.id} className="card p-3 mb-3 border">
                                                         <div className="d-flex justify-content-between align-items-start">
                                                             <div>
                                                                 <i className="bi bi-sticky text-warning me-2"></i>
@@ -577,7 +578,7 @@ export default function LeadsProfile() {
                                                 </div>
                                             ) : (
                                                 emails.slice().reverse().map((email) => (
-                                                    <div key={email.id} className="card p-3 mb-3 border activity-card">
+                                                    <div key={email.id} className="card p-3 mb-3 border">
                                                         <div className="d-flex justify-content-between align-items-start">
                                                             <div>
                                                                 <i className="bi bi-envelope text-primary me-2"></i>
@@ -624,7 +625,7 @@ export default function LeadsProfile() {
                                                 </div>
                                             ) : (
                                                 calls.slice().reverse().map((call) => (
-                                                    <div key={call.id} className="card p-3 mb-3 border activity-card">
+                                                    <div key={call.id} className="card p-3 mb-3 border">
                                                         <div className="d-flex justify-content-between align-items-start">
                                                             <div>
                                                                 <i className="bi bi-telephone-outbound text-success me-2"></i>
@@ -666,7 +667,7 @@ export default function LeadsProfile() {
                                                 </div>
                                             ) : (
                                                 tasks.slice().reverse().map((task) => (
-                                                    <div key={task.id} className="card p-3 mb-3 border activity-card">
+                                                    <div key={task.id} className="card p-3 mb-3 border">
                                                         <div className="d-flex justify-content-between align-items-start">
                                                             <div>
                                                                 <i className={`bi bi-${task.completed ? 'check-circle-fill text-success' : 'circle'} me-2`}></i>
@@ -713,7 +714,7 @@ export default function LeadsProfile() {
                                                 </div>
                                             ) : (
                                                 meetings.slice().reverse().map((meeting) => (
-                                                    <div key={meeting.id} className="card p-3 mb-3 border activity-card">
+                                                    <div key={meeting.id} className="card p-3 mb-3 border">
                                                         <div className="d-flex justify-content-between align-items-start">
                                                             <div>
                                                                 <i className="bi bi-calendar-event text-info me-2"></i>

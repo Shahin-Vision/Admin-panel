@@ -12,13 +12,9 @@ import SalesChart from "../components/SalesChart";
 import PaymentsOutlinedIcon from "@mui/icons-material/PaymentsOutlined";
 import { Briefcase, Profile2User } from "iconsax-react";
 
-
-import { Select, MenuItem } from "@mui/material";
-
 export default function Dashboard() {
   const isMobile = useMediaQuery("(max-width:900px)");
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [salesView, setSalesView] = useState("Monthly");
 
   return (
     <>
@@ -106,29 +102,12 @@ export default function Dashboard() {
                   <div className="card-header sales-header">
                     <h6>Sales Reports</h6>
                     <div className="sales-filter">
-                      <Select
-                        value={salesView}
-                        onChange={(e) => setSalesView(e.target.value)}
-                        variant="standard"
-                        disableUnderline
-                        sx={{
-                          fontSize: "14px",
-                          fontWeight: 500,
-                          fontSize: "14px",
-                          fontWeight: 500,
-                          "& .MuiSelect-select": {
-                            paddingRight: "24px !important",
-                          },
-                        }}
-                      >
-                        <MenuItem value="Monthly">Monthly</MenuItem>
-                        <MenuItem value="Yearly">Yearly</MenuItem>
-                      </Select>
+                      Monthly <i className="bi bi-chevron-down"></i>
                     </div>
                   </div>
 
                   <div className="sales-chart">
-                    <SalesChart view={salesView} />
+                    <SalesChart />
                   </div>
                 </div>
               </div>

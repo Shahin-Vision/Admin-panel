@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import Sidebar from "../../../components/Sidebar";
 import Topbar from "../../../components/Topbar";
@@ -15,7 +15,6 @@ export default function Leads() {
     const navigate = useNavigate();
     const toast = useToast();
     const { addNotification } = useNotifications();
-    const fileInputRef = useRef(null);
 
     const [leads, setLeads] = useState(() => {
         const savedLeads = localStorage.getItem("crm_leads");
@@ -148,70 +147,6 @@ export default function Leads() {
         addNotification(`${count} lead${count > 1 ? 's' : ''} have been deleted`, "warning");
     };
 
-    const handleImportClick = () => {
-        fileInputRef.current.click();
-    };
-
-    const handleFileChange = (e) => {
-        const file = e.target.files[0];
-        if (!file) return;
-
-        const reader = new FileReader();
-        reader.onload = (event) => {
-            const text = event.target.result;
-            const rows = text.split("\n").map(r => r.trim()).filter(r => r);
-
-            // Assume first row is header
-            if (rows.length < 2) {
-                toast.error("CSV file is empty or missing data.");
-                return;
-            }
-
-            const headers = rows[0].split(",").map(h => h.trim().toLowerCase());
-            const newLeads = [];
-
-            for (let i = 1; i < rows.length; i++) {
-                const values = rows[i].split(",").map(v => v.trim());
-                if (values.length < 1) continue;
-
-                // Simple mapping based on index or header name matching could go here.
-                // For now, let's assume standard order: Name, Email, Phone, City, Status, Owner
-                // Or map by header index if headers are present
-
-                const lead = {
-                    id: Date.now() + i,
-                    name: values[headers.indexOf("name")] || values[0] || "Unknown",
-                    email: values[headers.indexOf("email")] || values[1] || "",
-                    phone: values[headers.indexOf("phone")] || values[2] || "",
-                    city: values[headers.indexOf("city")] || values[3] || "",
-                    status: values[headers.indexOf("status")] || values[4] || "New",
-                    owner: values[headers.indexOf("owner")] || values[5] || "Unassigned",
-                    createdAt: new Date(),
-                    description: "",
-                    notes: "",
-                    attachments: [],
-                    country: ""
-                };
-
-                if (lead.name) {
-                    newLeads.push(lead);
-                }
-            }
-
-            if (newLeads.length > 0) {
-                setLeads(prev => [...prev, ...newLeads]);
-                toast.success(`${newLeads.length} leads imported successfully!`);
-                addNotification(`${newLeads.length} leads have been imported`, "success");
-            } else {
-                toast.warning("No valid leads found in CSV.");
-            }
-
-            // Reset input so same file can be selected again if needed
-            e.target.value = null;
-        };
-        reader.readAsText(file);
-    };
-
     const filtered = leads.filter((l) => {
         const q = search.toLowerCase();
 
@@ -251,32 +186,25 @@ export default function Leads() {
         filters.owner || filters.city || filters.status || search;
 
     return (
-        <div className="dashboard dashboard-wrapper">
+        <div className="dashboard" style={{ height: "100vh", overflow: "hidden" }}>
             <Sidebar />
 
-            <div className="main-content main-content-layout">
+            <div className="main-content" style={{ height: "100vh", display: "flex", flexDirection: "column", overflow: "hidden" }}>
                 <Topbar />
 
-                <div className="container-fluid px-4 py-3 content-container">
+                <div className="container-fluid px-4 py-3" style={{ flex: 1, display: "flex", flexDirection: "column", overflow: "hidden" }}>
 
 
                     <div className="d-flex justify-content-between align-items-center mb-4">
                         <div>
-                            <h4 className="fw-bold mb-1 leads-title">
+                            <h4 className="fw-bold mb-1" style={{ color: "#1e293b" }}>
                                 <i className="bi bi-people-fill me-2" style={{ color: "#6366f1" }}></i>
                                 Leads
                             </h4>
-                            <p className="text-secondary-custom mb-0 small">Manage and track your potential customers</p>
+                            <p className="text-muted mb-0 small">Manage and track your potential customers</p>
                         </div>
 
                         <div className="d-flex gap-2">
-                            <input
-                                type="file"
-                                ref={fileInputRef}
-                                style={{ display: "none" }}
-                                accept=".csv"
-                                onChange={handleFileChange}
-                            />
                             {selectedLeads.length > 0 && (
                                 <button
                                     className="btn btn-sm d-flex align-items-center gap-1"
@@ -296,15 +224,21 @@ export default function Leads() {
                             )}
 
                             <button
-                                className="btn btn-sm d-flex align-items-center gap-1 btn-import-custom"
-                                onClick={handleImportClick}
+                                className="btn btn-sm d-flex align-items-center gap-1"
+                                style={{
+                                    background: "#f1f5f9",
+                                    color: "#475569",
+                                    border: "1px solid #e2e8f0",
+                                    borderRadius: "8px",
+                                    padding: "8px 16px"
+                                }}
                             >
                                 <i className="bi bi-download"></i>
                                 Import
                             </button>
 
                             <button
-                                className="btn btn-sm d-flex align-items-center gap-1 btn-create-lead"
+                                className="btn btn-sm d-flex align-items-center gap-1"
                                 onClick={() => setShowModal(true)}
                                 style={{
                                     background: "linear-gradient(135deg, #6366f1, #8b5cf6)",
@@ -323,7 +257,12 @@ export default function Leads() {
 
 
                     <div
-                        className="d-flex justify-content-between align-items-center mb-3 p-3 leads-filter-card"
+                        className="d-flex justify-content-between align-items-center mb-3 p-3"
+                        style={{
+                            background: "#f8fafc",
+                            borderRadius: "12px",
+                            border: "1px solid #e2e8f0"
+                        }}
                     >
                         <div className="position-relative" style={{ maxWidth: 320 }}>
                             <i className="bi bi-search position-absolute" style={{ left: "12px", top: "50%", transform: "translateY(-50%)", color: "#94a3b8" }}></i>
@@ -424,9 +363,18 @@ export default function Leads() {
                     </div>
 
 
-                    <div className="card border-0 shadow-sm table-card">
-                        <div className="table-wrapper">
-                            <table className="table align-middle mb-0 leads-table" style={{ height: "100%", tableLayout: "fixed" }}>
+                    <div
+                        className="card border-0 shadow-sm"
+                        style={{
+                            flex: 1,
+                            display: "flex",
+                            flexDirection: "column",
+                            overflow: "hidden",
+                            borderRadius: "16px"
+                        }}
+                    >
+                        <div style={{ flex: 1, display: "flex", flexDirection: "column" }}>
+                            <table className="table align-middle mb-0" style={{ height: "100%", tableLayout: "fixed" }}>
                                 <thead style={{
                                     position: "sticky",
                                     top: 0,
@@ -443,14 +391,14 @@ export default function Leads() {
                                                 style={{ cursor: "pointer" }}
                                             />
                                         </th>
-                                        <th className="th-header">Name</th>
-                                        <th className="th-header">Email</th>
-                                        <th className="th-header">Phone</th>
-                                        <th className="th-header">City</th>
-                                        <th className="th-header">Status</th>
-                                        <th className="th-header">Owner</th>
-                                        <th className="th-header">Created</th>
-                                        <th className="th-header">Actions</th>
+                                        <th style={{ color: "#475569", fontWeight: "600", fontSize: "13px", textTransform: "uppercase", letterSpacing: "0.5px" }}>Name</th>
+                                        <th style={{ color: "#475569", fontWeight: "600", fontSize: "13px", textTransform: "uppercase", letterSpacing: "0.5px" }}>Email</th>
+                                        <th style={{ color: "#475569", fontWeight: "600", fontSize: "13px", textTransform: "uppercase", letterSpacing: "0.5px" }}>Phone</th>
+                                        <th style={{ color: "#475569", fontWeight: "600", fontSize: "13px", textTransform: "uppercase", letterSpacing: "0.5px" }}>City</th>
+                                        <th style={{ color: "#475569", fontWeight: "600", fontSize: "13px", textTransform: "uppercase", letterSpacing: "0.5px" }}>Status</th>
+                                        <th style={{ color: "#475569", fontWeight: "600", fontSize: "13px", textTransform: "uppercase", letterSpacing: "0.5px" }}>Owner</th>
+                                        <th style={{ color: "#475569", fontWeight: "600", fontSize: "13px", textTransform: "uppercase", letterSpacing: "0.5px" }}>Created</th>
+                                        <th style={{ color: "#475569", fontWeight: "600", fontSize: "13px", textTransform: "uppercase", letterSpacing: "0.5px" }}>Actions</th>
                                     </tr>
                                 </thead>
 

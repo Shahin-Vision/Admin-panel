@@ -27,9 +27,10 @@ export const registerUser = (data) => {
   }
 
   const user = {
-    ...data,
     email,
     password,
+    firstName: data.firstName,
+    lastName: data.lastName,
   };
 
   users.push(user);

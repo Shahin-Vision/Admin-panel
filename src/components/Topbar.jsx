@@ -5,32 +5,14 @@ import { useNotifications } from "../Context/NotificationContext";
 import "../styles/topbar.css";
 
 export default function Topbar({ onMenuClick }) {
-  const [user, setUser] = useState({
-    name: "User",
-    email: "user@example.com",
+  const user = {
+    name: "sulthan",
+    email: "sulthan@gmail.com",
     role: "Admin",
     registeredAt: "12 Jan 2025",
-  });
+  };
 
-  useEffect(() => {
-    const loadUser = () => {
-      const loggedUser = JSON.parse(localStorage.getItem("crm_logged_user"));
-      if (loggedUser) {
-        setUser({
-          ...user,
-          name: `${loggedUser.firstName} ${loggedUser.lastName}`,
-          email: loggedUser.email,
-          firstName: loggedUser.firstName
-        });
-      }
-    };
-
-    loadUser();
-    window.addEventListener("userUpdated", loadUser);
-    return () => window.removeEventListener("userUpdated", loadUser);
-  }, []);
-
-  const firstLetter = (user.firstName || user.name).charAt(0).toUpperCase();
+  const firstLetter = user.name.charAt(0).toUpperCase();
   const [open, setOpen] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
   const menuRef = useRef(null);
@@ -54,7 +36,7 @@ export default function Topbar({ onMenuClick }) {
   }, []);
 
   const handleLogout = () => {
-    localStorage.removeItem("crm_logged_user");
+    localStorage.clear();
     navigate("/");
   };
 
@@ -274,11 +256,36 @@ export default function Topbar({ onMenuClick }) {
         <div className="profile-wrapper" ref={menuRef}>
           <div
             className="profile-avatar"
-            onClick={() => navigate("/profile")}
-            style={{ cursor: "pointer" }}
+            onClick={() => setOpen(!open)}
           >
             {firstLetter}
           </div>
+
+          {open && (
+            <div className="profile-dropdown">
+              <div className="profile-info">
+                <div className="avatar-lg">{firstLetter}</div>
+                <div>
+                  <h6>{user.name}</h6>
+                  <p>{user.email}</p>
+                </div>
+              </div>
+
+              <div className="profile-meta">
+                <p>
+                  <strong>Role:</strong> {user.role}
+                </p>
+                <p>
+                  <strong>Registered:</strong> {user.registeredAt}
+                </p>
+              </div>
+
+              <button className="logout-btn" onClick={handleLogout}>
+                <i className="bi bi-box-arrow-right"></i>
+                Logout
+              </button>
+            </div>
+          )}
         </div>
       </div>
     </div>
