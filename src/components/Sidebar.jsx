@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useNavigate, useLocation } from "react-router-dom";
 import { Box, Drawer, List, ListItem, Typography } from "@mui/material";
 import {
   Category,
@@ -9,28 +9,29 @@ import {
 import AssignmentTurnedInOutlinedIcon from "@mui/icons-material/AssignmentTurnedInOutlined";
 
 const menu = [
-  { label: "Dashboard", icon: Category },
-  { label: "Leads", icon: Profile2User },
-  { label: "Companies", icon: Briefcase },
-  { label: "Deals", icon: AssignmentTurnedInOutlinedIcon, mui: true },
-  { label: "Tickets", icon: Ticket },
+  { label: "Dashboard", icon: Category, path: "/dashboard" },
+  { label: "Leads", icon: Profile2User, path: "/leads" },
+  { label: "Companies", icon: Briefcase, path: "/companies" },
+  { label: "Deals", icon: AssignmentTurnedInOutlinedIcon, mui: true, path: "/deals" },
+  { label: "Tickets", icon: Ticket, path: "/tickets" },
 ];
 
 function SidebarContent({ onItemClick }) {
-  const [active, setActive] = useState(0);
+  const navigate = useNavigate();
+  const location = useLocation();
 
   return (
     <Box sx={{ pt: 10 }}>
       <List>
         {menu.map((item, i) => {
           const Icon = item.icon;
-          const isActive = active === i;
+          const isActive = location.pathname.startsWith(item.path);
 
           return (
             <ListItem
               key={i}
               onClick={() => {
-                setActive(i);
+                navigate(item.path);
                 onItemClick?.();
               }}
               sx={{
