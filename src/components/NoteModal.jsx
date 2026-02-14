@@ -1,63 +1,43 @@
 import { useState } from "react";
-import RichTextEditor from "./RichTextEditor";
-import "../styles/components.css";
 
-export default function NoteModal({
-    show,
-    onClose,
-    onSave,
-}) {
-    const [note, setNote] = useState("");
-    const [error, setError] = useState("");
-
-    const handleSubmit = () => {
-        if (!note.trim()) {
-            setError("Note content is required");
-            return;
-        }
-        onSave(note);
-        setNote("");
-        setError("");
-    };
+export default function NoteModal({ show, onClose, onSave }) {
+    const [content, setContent] = useState("");
 
     if (!show) return null;
 
+    const handleSave = () => {
+        if (content.trim()) {
+            onSave(content);
+            setContent("");
+        }
+    };
+
     return (
-        <div className="modal fade show d-block" style={{ background: "#00000080" }}>
+        <div className="modal show fade d-block" tabIndex="-1" style={{ backgroundColor: "rgba(0,0,0,0.5)" }}>
             <div className="modal-dialog modal-dialog-centered">
                 <div className="modal-content">
-                    <div className="modal-header">
-                        <h5 className="modal-title">
-                            <i className="bi bi-journal-text me-2"></i>
-                            Add Note
-                        </h5>
+                    <div className="modal-header border-0">
+                        <h5 className="modal-title fw-bold">Add Note</h5>
                         <button className="btn-close" onClick={onClose}></button>
                     </div>
-
                     <div className="modal-body">
-                        <RichTextEditor
-                            label="Note Content"
-                            value={note}
-                            onChange={(val) => {
-                                setNote(val);
-                                setError("");
-                            }}
-                            placeholder="Write your note here..."
+                        <textarea
+                            className="form-control"
+                            rows="5"
+                            placeholder="Enter your note..."
+                            value={content}
+                            onChange={(e) => setContent(e.target.value)}
                         />
-                        {error && (
-                            <div className="text-danger mt-2 small">
-                                <i className="bi bi-exclamation-circle me-1"></i>
-                                {error}
-                            </div>
-                        )}
                     </div>
-
-                    <div className="modal-footer">
+                    <div className="modal-footer border-0">
                         <button className="btn btn-outline-secondary" onClick={onClose}>
                             Cancel
                         </button>
-                        <button className="btn btn-primary" onClick={handleSubmit}>
-                            <i className="bi bi-check-lg me-2"></i>
+                        <button
+                            className="btn btn-primary"
+                            onClick={handleSave}
+                            disabled={!content.trim()}
+                        >
                             Save Note
                         </button>
                     </div>

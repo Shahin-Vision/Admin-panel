@@ -1,93 +1,77 @@
 import { useState } from "react";
-import FormField from "./FormField";
-import "../styles/components.css";
 
-export default function TaskModal({
-    show,
-    onClose,
-    onSave,
-}) {
-    const [form, setForm] = useState({
+export default function TaskModal({ show, onClose, onSave }) {
+    const [task, setTask] = useState({
         title: "",
-        dueDate: "",
         assignee: "",
+        dueDate: "",
         priority: "Medium",
+        description: "",
     });
-
-    const [errors, setErrors] = useState({});
-
-    const handleChange = (e) => {
-        setForm({ ...form, [e.target.name]: e.target.value });
-    };
-
-    const validate = () => {
-        const newErrors = {};
-        if (!form.title.trim()) newErrors.title = "Task title is required";
-
-        setErrors(newErrors);
-        return Object.keys(newErrors).length === 0;
-    };
-
-    const handleSubmit = () => {
-        if (validate()) {
-            onSave(form);
-            setForm({
-                title: "",
-                dueDate: "",
-                assignee: "",
-                priority: "Medium",
-            });
-        }
-    };
 
     if (!show) return null;
 
+    const handleChange = (e) => {
+        const { name, value } = e.target;
+        setTask({ ...task, [name]: value });
+    };
+
+    const handleSave = () => {
+        if (task.title.trim()) {
+            onSave(task);
+            setTask({ title: "", assignee: "", dueDate: "", priority: "Medium", description: "" });
+        }
+    };
+
     return (
-        <div className="modal fade show d-block" style={{ background: "#00000080" }}>
+        <div className="modal show fade d-block" tabIndex="-1" style={{ backgroundColor: "rgba(0,0,0,0.5)" }}>
             <div className="modal-dialog modal-dialog-centered">
                 <div className="modal-content">
-                    <div className="modal-header">
-                        <h5 className="modal-title">
-                            <i className="bi bi-plus-square me-2"></i>
-                            Add Task
-                        </h5>
+                    <div className="modal-header border-0">
+                        <h5 className="modal-title fw-bold">Add Task</h5>
                         <button className="btn-close" onClick={onClose}></button>
                     </div>
-
                     <div className="modal-body">
-                        <FormField
-                            label="Task Title"
-                            name="title"
-                            value={form.title}
-                            onChange={handleChange}
-                            placeholder="Enter task title"
-                            required
-                            error={errors.title}
-                        />
-
-                        <FormField
-                            label="Due Date"
-                            name="dueDate"
-                            type="date"
-                            value={form.dueDate}
-                            onChange={handleChange}
-                            placeholder="Select due date"
-                        />
-
-                        <FormField
-                            label="Assignee"
-                            name="assignee"
-                            value={form.assignee}
-                            onChange={handleChange}
-                            placeholder="Enter assignee name"
-                        />
-
-                        <div className="form-field">
+                        <div className="mb-3">
+                            <label className="form-label">Task Title <span className="text-danger">*</span></label>
+                            <input
+                                type="text"
+                                name="title"
+                                className="form-control"
+                                placeholder="Enter task title"
+                                value={task.title}
+                                onChange={handleChange}
+                            />
+                        </div>
+                        <div className="row g-3 mb-3">
+                            <div className="col-md-6">
+                                <label className="form-label">Assignee</label>
+                                <input
+                                    type="text"
+                                    name="assignee"
+                                    className="form-control"
+                                    placeholder="Assign to..."
+                                    value={task.assignee}
+                                    onChange={handleChange}
+                                />
+                            </div>
+                            <div className="col-md-6">
+                                <label className="form-label">Due Date</label>
+                                <input
+                                    type="date"
+                                    name="dueDate"
+                                    className="form-control"
+                                    value={task.dueDate}
+                                    onChange={handleChange}
+                                />
+                            </div>
+                        </div>
+                        <div className="mb-3">
                             <label className="form-label">Priority</label>
                             <select
-                                className="form-select"
                                 name="priority"
-                                value={form.priority}
+                                className="form-select"
+                                value={task.priority}
                                 onChange={handleChange}
                             >
                                 <option value="Low">Low</option>
@@ -96,14 +80,27 @@ export default function TaskModal({
                                 <option value="Urgent">Urgent</option>
                             </select>
                         </div>
+                        <div className="mb-3">
+                            <label className="form-label">Description</label>
+                            <textarea
+                                name="description"
+                                className="form-control"
+                                rows="3"
+                                placeholder="Task description..."
+                                value={task.description}
+                                onChange={handleChange}
+                            />
+                        </div>
                     </div>
-
-                    <div className="modal-footer">
+                    <div className="modal-footer border-0">
                         <button className="btn btn-outline-secondary" onClick={onClose}>
                             Cancel
                         </button>
-                        <button className="btn btn-primary" onClick={handleSubmit}>
-                            <i className="bi bi-plus-lg me-2"></i>
+                        <button
+                            className="btn btn-primary"
+                            onClick={handleSave}
+                            disabled={!task.title.trim()}
+                        >
                             Add Task
                         </button>
                     </div>

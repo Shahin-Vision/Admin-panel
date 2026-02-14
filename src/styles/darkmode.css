@@ -1,0 +1,965 @@
+/* =======================
+   CSS CUSTOM PROPERTIES (Light Mode Default)
+======================= */
+:root {
+    /* Primary Colors */
+    --color-primary: #5b5ce2;
+    --color-primary-light: #7a6ff0;
+    --color-primary-dark: #4a4bc9;
+
+    /* Background Colors */
+    --bg-body: #f6f7fb;
+    --bg-card: #ffffff;
+    --bg-input: #f6f7fb;
+    --bg-hover: rgba(91, 92, 226, 0.05);
+
+    /* Border Colors */
+    --border-color: #e5e7eb;
+    --border-light: #eef2f7;
+    --border-dashed: #d1d5db;
+
+    /* Text Colors */
+    --text-primary: #0f172a;
+    --text-secondary: #374151;
+    --text-muted: #6b7280;
+    --text-light: #8a8fa3;
+    --text-lighter: #9ca3af;
+
+    /* Sidebar Colors */
+    --sidebar-bg: #ffffff;
+    --sidebar-border: 1px solid #eef2f7;
+    --sidebar-icon-border: #e7ecf3;
+    --sidebar-icon-color: #8f9bad;
+
+    /* Topbar Colors */
+    --topbar-bg: #ffffff;
+    --topbar-shadow: 0 1px 0 #eef2f7;
+
+    /* Card Shadows */
+    --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+    --card-shadow-hover: 0 4px 12px rgba(0, 0, 0, 0.1);
+    --dropdown-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+
+    /* Table Colors */
+    --table-header-bg: transparent;
+    --table-row-hover: rgba(91, 92, 226, 0.05);
+    --table-border: #e5e7eb;
+
+    /* Progress/Track Colors */
+    --progress-bg: #e9ecef;
+    --track-bg: #e5e7eb;
+
+    /* Scrollbar Colors */
+    --scrollbar-track: #f1f1f1;
+    --scrollbar-thumb: #c1c1c1;
+    --scrollbar-thumb-hover: #a1a1a1;
+
+    /* Modal Colors */
+    --modal-backdrop: rgba(0, 0, 0, 0.5);
+    --modal-bg: #ffffff;
+
+    /* Status Colors */
+    --color-success: #10b981;
+    --color-warning: #f59e0b;
+    --color-danger: #ef4444;
+    --color-info: #3b82f6;
+
+    /* Logout Button */
+    --logout-hover-bg: #fef2f2;
+
+    /* Transition */
+    --theme-transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* =======================
+   DARK MODE COLORS
+======================= */
+.dark-mode {
+    /* Primary Colors - Slightly brighter for dark mode */
+    --color-primary: #7a7bf5;
+    --color-primary-light: #9d9ff7;
+    --color-primary-dark: #5b5ce2;
+
+    /* Background Colors */
+    --bg-body: #0f1117;
+    --bg-card: #1a1d26;
+    --bg-input: #252836;
+    --bg-hover: rgba(122, 123, 245, 0.08);
+
+    /* Border Colors */
+    --border-color: #2d3140;
+    --border-light: #252836;
+    --border-dashed: #3d4150;
+
+    /* Text Colors */
+    --text-primary: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --text-light: #64748b;
+    --text-lighter: #475569;
+
+    /* Sidebar Colors */
+    --sidebar-bg: #1a1d26;
+    --sidebar-border: 1px solid #252836;
+    --sidebar-icon-border: #2d3140;
+    --sidebar-icon-color: #64748b;
+
+    /* Topbar Colors */
+    --topbar-bg: #1a1d26;
+    --topbar-shadow: 0 1px 0 #252836;
+
+    /* Card Shadows */
+    --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    --card-shadow-hover: 0 4px 12px rgba(0, 0, 0, 0.4);
+    --dropdown-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+
+    /* Table Colors */
+    --table-header-bg: #1a1d26;
+    --table-row-hover: rgba(122, 123, 245, 0.08);
+    --table-border: #2d3140;
+
+    /* Progress/Track Colors */
+    --progress-bg: #2d3140;
+    --track-bg: #2d3140;
+
+    /* Scrollbar Colors */
+    --scrollbar-track: #1a1d26;
+    --scrollbar-thumb: #3d4150;
+    --scrollbar-thumb-hover: #4d5160;
+
+    /* Modal Colors */
+    --modal-backdrop: rgba(0, 0, 0, 0.7);
+    --modal-bg: #1a1d26;
+
+    /* Logout Button */
+    --logout-hover-bg: rgba(239, 68, 68, 0.15);
+}
+
+/* =======================
+   GLOBAL DARK MODE OVERRIDES
+======================= */
+body {
+    background-color: var(--bg-body);
+    color: var(--text-primary);
+    transition: var(--theme-transition);
+}
+
+/* =======================
+   DASHBOARD DARK MODE
+======================= */
+.dark-mode .dashboard {
+    background: var(--bg-body);
+}
+
+.dark-mode .main-content {
+    background: var(--bg-body);
+}
+
+.dark-mode .card,
+.dark-mode .stat-card,
+.dark-mode .sales-card,
+.dark-mode .conversion-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--card-shadow);
+}
+
+.dark-mode .stat-title {
+    color: var(--text-light);
+}
+
+.dark-mode .stat-value {
+    color: var(--text-primary);
+}
+
+.dark-mode .conversion-title {
+    color: var(--text-primary);
+}
+
+.dark-mode .conversion-row span {
+    color: var(--text-secondary);
+}
+
+.dark-mode .conversion-track,
+.dark-mode .progress-bg {
+    background: var(--track-bg);
+}
+
+/* =======================
+   SIDEBAR DARK MODE
+======================= */
+.dark-mode .sidebar {
+    background: var(--sidebar-bg);
+    border-right: var(--sidebar-border);
+}
+
+.dark-mode .side-icon {
+    border-color: var(--sidebar-icon-border);
+    color: var(--sidebar-icon-color);
+}
+
+.dark-mode .sidebar-item span {
+    color: var(--text-primary);
+}
+
+/* MUI Sidebar Box */
+.dark-mode [class*="MuiBox-root"] {
+    transition: var(--theme-transition);
+}
+
+/* =======================
+   TOPBAR DARK MODE
+======================= */
+.dark-mode .topbar {
+    background: var(--topbar-bg);
+    box-shadow: var(--topbar-shadow);
+}
+
+.dark-mode .brand {
+    color: var(--text-primary);
+}
+
+.dark-mode .search-box {
+    background: var(--bg-input);
+}
+
+.dark-mode .search-box input {
+    color: var(--text-primary);
+}
+
+.dark-mode .search-box input::placeholder {
+    color: var(--text-muted);
+}
+
+.dark-mode .search-box i {
+    color: var(--text-muted);
+}
+
+.dark-mode .icon-btn {
+    background: var(--bg-input);
+}
+
+.dark-mode .icon-btn i {
+    color: var(--text-muted);
+}
+
+.dark-mode .profile-dropdown {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--dropdown-shadow);
+}
+
+.dark-mode .profile-info {
+    border-bottom: 1px solid var(--border-color);
+}
+
+.dark-mode .profile-info h6 {
+    color: var(--text-primary);
+}
+
+.dark-mode .profile-info p {
+    color: var(--text-muted);
+}
+
+.dark-mode .profile-meta {
+    color: var(--text-secondary);
+}
+
+.dark-mode .logout-btn:hover {
+    background: var(--logout-hover-bg);
+}
+
+/* =======================
+   THEME TOGGLE BUTTON - PROFESSIONAL STYLE
+======================= */
+.theme-toggle-btn {
+    background: var(--bg-input);
+    border: 1px solid var(--border-color);
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    position: relative;
+}
+
+.theme-toggle-btn:hover {
+    background: var(--bg-hover);
+    border-color: var(--color-primary);
+}
+
+.theme-toggle-btn:active {
+    transform: scale(0.95);
+}
+
+.theme-toggle-btn i {
+    font-size: 18px;
+    color: var(--text-muted);
+    transition: all 0.3s ease;
+}
+
+/* Light mode - moon icon */
+.theme-toggle-btn i.bi-moon-fill {
+    color: #6366f1;
+}
+
+/* Dark mode button styles */
+.dark-mode .theme-toggle-btn {
+    background: var(--bg-input);
+    border-color: var(--border-color);
+}
+
+.dark-mode .theme-toggle-btn:hover {
+    background: var(--bg-hover);
+    border-color: var(--color-primary);
+}
+
+/* Dark mode - sun icon */
+.dark-mode .theme-toggle-btn i.bi-sun-fill {
+    color: #fbbf24;
+}
+
+/* Theme Transition Overlay Effect */
+.theme-transition-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0;
+}
+
+.theme-transition-overlay.active {
+    animation: themeFlash 0.4s ease-out;
+}
+
+@keyframes themeFlash {
+    0% {
+        opacity: 0;
+        background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), rgba(99, 102, 241, 0.2) 0%, transparent 50%);
+    }
+
+    30% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+
+
+.dark-mode .theme-transition-overlay.active {
+    animation: themeFlashDark 0.5s ease-out;
+}
+
+@keyframes themeFlashDark {
+    0% {
+        opacity: 0;
+        background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), rgba(99, 102, 241, 0.4) 0%, transparent 50%);
+    }
+
+    30% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), transparent 0%, transparent 100%);
+    }
+}
+
+/* =======================
+   TABLE DARK MODE
+======================= */
+.dark-mode .table {
+    color: var(--text-primary);
+}
+
+.dark-mode .table th {
+    color: var(--text-secondary);
+    border-bottom: 2px solid var(--table-border);
+    background: var(--table-header-bg);
+}
+
+.dark-mode .table td {
+    border-color: var(--table-border);
+    color: var(--text-primary);
+}
+
+.dark-mode .table-hover tbody tr:hover {
+    background-color: var(--table-row-hover);
+}
+
+.dark-mode .team-table th,
+.dark-mode .team-table td {
+    background: var(--bg-card);
+}
+
+/* =======================
+   FORM ELEMENTS DARK MODE
+======================= */
+.dark-mode .form-control,
+.dark-mode .form-select {
+    background-color: var(--bg-input);
+    border-color: var(--border-color);
+    color: var(--text-primary);
+}
+
+.dark-mode .form-control:focus,
+.dark-mode .form-select:focus {
+    background-color: var(--bg-input);
+    border-color: var(--color-primary);
+    color: var(--text-primary);
+    box-shadow: 0 0 0 0.2rem rgba(122, 123, 245, 0.25);
+}
+
+.dark-mode .form-control::placeholder {
+    color: var(--text-muted);
+}
+
+.dark-mode .auth-input {
+    background-color: var(--bg-input);
+    border-color: var(--border-color);
+    color: var(--text-primary);
+}
+
+.dark-mode .form-label {
+    color: var(--text-secondary);
+}
+
+/* =======================
+   MODAL DARK MODE
+======================= */
+.dark-mode .modal-content {
+    background-color: var(--modal-bg);
+    border: 1px solid var(--border-color);
+}
+
+.dark-mode .modal-header {
+    border-bottom-color: var(--border-color);
+}
+
+.dark-mode .modal-footer {
+    border-top-color: var(--border-color);
+}
+
+.dark-mode .modal-title {
+    color: var(--text-primary);
+}
+
+.dark-mode .btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+/* =======================
+   BUTTONS DARK MODE
+======================= */
+.dark-mode .btn-outline-secondary {
+    color: var(--text-secondary);
+    border-color: var(--border-color);
+}
+
+.dark-mode .btn-outline-secondary:hover {
+    background-color: var(--bg-input);
+    color: var(--text-primary);
+    border-color: var(--border-color);
+}
+
+.dark-mode .btn-light {
+    background-color: var(--bg-input);
+    border-color: var(--border-color);
+    color: var(--text-primary);
+}
+
+.dark-mode .btn-light:hover {
+    background-color: var(--bg-hover);
+    border-color: var(--border-color);
+    color: var(--text-primary);
+}
+
+.dark-mode .export-btn {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+}
+
+.dark-mode .export-btn:hover {
+    background: var(--color-primary);
+    color: white;
+}
+
+/* =======================
+   BADGE DARK MODE
+======================= */
+.dark-mode .badge.bg-light {
+    background-color: var(--bg-input) !important;
+    color: var(--text-primary);
+}
+
+.dark-mode .badge.bg-secondary {
+    background-color: var(--bg-input) !important;
+}
+
+/* =======================
+   TABS DARK MODE
+======================= */
+.dark-mode .nav-tabs {
+    border-bottom-color: var(--border-color);
+}
+
+.dark-mode .nav-tabs .nav-link {
+    color: var(--text-muted);
+}
+
+.dark-mode .nav-tabs .nav-link:hover {
+    color: var(--color-primary);
+}
+
+.dark-mode .nav-tabs .nav-link.active {
+    color: var(--color-primary);
+    background-color: transparent;
+    border-bottom-color: var(--color-primary);
+}
+
+/* =======================
+   SCROLLBAR DARK MODE
+======================= */
+.dark-mode ::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+}
+
+.dark-mode ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+}
+
+.dark-mode ::-webkit-scrollbar-thumb:hover {
+    background: var(--scrollbar-thumb-hover);
+}
+
+/* =======================
+   AUTH PAGES DARK MODE
+======================= */
+.dark-mode .auth-card {
+    background: var(--bg-card);
+    box-shadow: var(--card-shadow);
+}
+
+.dark-mode .auth-link {
+    color: var(--color-primary);
+}
+
+/* =======================
+   DROPDOWN DARK MODE
+======================= */
+.dark-mode .sales-dropdown select {
+    background: var(--bg-input);
+    border-color: var(--border-color);
+    color: var(--text-muted);
+}
+
+.dark-mode .sales-filter {
+    background: var(--bg-input);
+    border-color: var(--border-color);
+    color: var(--text-secondary);
+}
+
+/* =======================
+   CHART.JS DARK MODE
+======================= */
+.dark-mode .sales-chart canvas {
+    filter: brightness(0.95);
+}
+
+/* =======================
+   BORDER UTILITIES DARK MODE
+======================= */
+.dark-mode .border {
+    border-color: var(--border-color) !important;
+}
+
+.dark-mode .border-bottom {
+    border-bottom-color: var(--border-color) !important;
+}
+
+.dark-mode .border-top {
+    border-top-color: var(--border-color) !important;
+}
+
+.dark-mode .border-start {
+    border-left-color: var(--border-color) !important;
+}
+
+.dark-mode .border-end {
+    border-right-color: var(--border-color) !important;
+}
+
+/* =======================
+   TEXT UTILITIES DARK MODE
+======================= */
+.dark-mode .text-dark {
+    color: var(--text-primary) !important;
+}
+
+.dark-mode .text-secondary {
+    color: var(--text-muted) !important;
+}
+
+.dark-mode .text-muted {
+    color: var(--text-light) !important;
+}
+
+/* =======================
+   BACKGROUND UTILITIES DARK MODE
+======================= */
+.dark-mode .bg-white {
+    background-color: var(--bg-card) !important;
+}
+
+.dark-mode .bg-light {
+    background-color: var(--bg-input) !important;
+}
+
+/* =======================
+   PAGINATION DARK MODE
+======================= */
+.dark-mode .page-link {
+    background-color: var(--bg-card);
+    border-color: var(--border-color);
+    color: var(--text-secondary);
+}
+
+.dark-mode .page-link:hover {
+    background-color: var(--bg-input);
+    border-color: var(--border-color);
+    color: var(--color-primary);
+}
+
+.dark-mode .page-item.active .page-link {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+.dark-mode .page-item.disabled .page-link {
+    background-color: var(--bg-input);
+    border-color: var(--border-color);
+    color: var(--text-lighter);
+}
+
+/* =======================
+   LEADS PAGE SPECIFIC DARK MODE
+======================= */
+.dark-mode .leads-header {
+    color: var(--text-primary);
+}
+
+.dark-mode .leads-search input {
+    background: var(--bg-input);
+    border-color: var(--border-color);
+    color: var(--text-primary);
+}
+
+.dark-mode .leads-search input::placeholder {
+    color: var(--text-muted);
+}
+
+/* Lead Profile Cards */
+.dark-mode .lead-info-card,
+.dark-mode .lead-detail-card {
+    background: var(--bg-card);
+    border-color: var(--border-color);
+}
+
+/* Activity Items */
+.dark-mode .activity-item {
+    background: var(--bg-card);
+    border-color: var(--border-color);
+}
+
+.dark-mode .activity-item:hover {
+    border-color: var(--color-primary);
+}
+
+/* =======================
+   TOAST/NOTIFICATION DARK MODE
+======================= */
+.dark-mode .toast {
+    background-color: var(--bg-card);
+    border-color: var(--border-color);
+    color: var(--text-primary);
+}
+
+/* =======================
+   EMPTY STATE DARK MODE
+======================= */
+.dark-mode .text-center.py-5 {
+    color: var(--text-muted);
+}
+
+/* =======================
+   ANIMATION SMOOTHING
+======================= */
+.sidebar,
+.topbar,
+.card,
+.stat-card,
+.form-control,
+.form-select,
+.btn,
+.table,
+.modal-content,
+.badge,
+.nav-link,
+.page-link {
+    transition: var(--theme-transition);
+}
+
+/* =======================
+   ENHANCED CARD ANIMATIONS
+======================= */
+.stat-card,
+.card,
+.conversion-card,
+.sales-card {
+    transition:
+        background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+        border-color 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+        box-shadow 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+        transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Staggered animation for stat cards */
+.stats-grid .stat-card:nth-child(1) {
+    transition-delay: 0ms;
+}
+
+.stats-grid .stat-card:nth-child(2) {
+    transition-delay: 50ms;
+}
+
+.stats-grid .stat-card:nth-child(3) {
+    transition-delay: 100ms;
+}
+
+.stats-grid .stat-card:nth-child(4) {
+    transition-delay: 150ms;
+}
+
+/* Card subtle lift on theme change */
+.dark-mode .stat-card,
+.dark-mode .card {
+    animation: cardReveal 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes cardReveal {
+    0% {
+        opacity: 0.8;
+        transform: translateY(5px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =======================
+   BRAND ANIMATION
+======================= */
+.brand {
+    transition: color 0.4s ease, text-shadow 0.4s ease;
+}
+
+.dark-mode .brand {
+    text-shadow: 0 0 20px rgba(122, 123, 245, 0.3);
+}
+
+/* =======================
+   ICON BUTTON GLOW IN DARK MODE
+======================= */
+.dark-mode .icon-btn:hover {
+    background: var(--bg-input);
+    box-shadow: 0 0 15px rgba(122, 123, 245, 0.2);
+}
+
+.dark-mode .icon-btn:hover i {
+    color: var(--color-primary);
+}
+
+/* =======================
+   SIDEBAR ICON ANIMATIONS
+======================= */
+.side-icon,
+[class*="MuiListItem"] {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.side-icon:hover {
+    transform: scale(1.05);
+}
+
+/* =======================
+   TABLE ROW ANIMATIONS
+======================= */
+.table tbody tr {
+    transition:
+        background-color 0.3s ease,
+        transform 0.2s ease;
+}
+
+.dark-mode .table tbody tr:hover {
+    transform: translateX(5px);
+}
+
+/* =======================
+   FORM INPUT FOCUS GLOW
+======================= */
+.dark-mode .form-control:focus,
+.dark-mode .form-select:focus {
+    box-shadow:
+        0 0 0 0.2rem rgba(122, 123, 245, 0.25),
+        0 0 15px rgba(122, 123, 245, 0.15);
+}
+
+/* =======================
+   BUTTON HOVER ANIMATIONS
+======================= */
+.btn {
+    transition:
+        all 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+        transform 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+/* Primary button glow in dark mode */
+.dark-mode .btn-primary:hover {
+    box-shadow: 0 5px 20px rgba(122, 123, 245, 0.4);
+}
+
+/* =======================
+   BADGE PULSE ANIMATION
+======================= */
+.dark-mode .badge.bg-primary {
+    animation: badgePulse 2s ease-in-out infinite;
+}
+
+@keyframes badgePulse {
+
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 rgba(122, 123, 245, 0.4);
+    }
+
+    50% {
+        box-shadow: 0 0 10px 2px rgba(122, 123, 245, 0.2);
+    }
+}
+
+/* =======================
+   SMOOTH SCROLL BEHAVIOR
+======================= */
+html {
+    scroll-behavior: smooth;
+}
+
+/* =======================
+   SEARCH BOX FOCUS ANIMATION
+======================= */
+.search-box {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.search-box:focus-within {
+    transform: scale(1.02);
+}
+
+.dark-mode .search-box:focus-within {
+    box-shadow: 0 0 15px rgba(122, 123, 245, 0.2);
+    border: 1px solid var(--color-primary);
+    border-radius: 10px;
+}
+
+/* =======================
+   PROFILE AVATAR ANIMATION
+======================= */
+.profile-avatar {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.profile-avatar:hover {
+    transform: scale(1.1);
+    box-shadow: 0 5px 15px rgba(91, 92, 226, 0.4);
+}
+
+.dark-mode .profile-avatar {
+    box-shadow: 0 0 15px rgba(122, 123, 245, 0.3);
+}
+
+.dark-mode .profile-avatar:hover {
+    box-shadow: 0 0 25px rgba(122, 123, 245, 0.5);
+}
+
+/* =======================
+   DROPDOWN ANIMATION
+======================= */
+.profile-dropdown {
+    animation: dropdownSlide 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-origin: top right;
+}
+
+@keyframes dropdownSlide {
+    0% {
+        opacity: 0;
+        transform: scale(0.95) translateY(-10px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* =======================
+   NOTIFICATION DOT PULSE
+======================= */
+.icon-btn {
+    position: relative;
+}
+
+.dark-mode .icon-btn::after {
+    content: '';
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 6px;
+    height: 6px;
+    background: var(--color-primary);
+    border-radius: 50%;
+    animation: notificationPulse 2s ease-in-out infinite;
+}
+
+@keyframes notificationPulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    50% {
+        transform: scale(1.3);
+        opacity: 0.7;
+    }
+}

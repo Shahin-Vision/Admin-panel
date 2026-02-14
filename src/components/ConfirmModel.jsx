@@ -1,38 +1,36 @@
-import "../styles/components.css";
-
 export default function ConfirmModal({
     show,
-    title = "Are you sure?",
-    message = "This action cannot be undone.",
+    title,
+    message,
     confirmText = "Confirm",
     cancelText = "Cancel",
-    type = "danger", // 'danger' or 'warning'
+    type = "danger",
     onConfirm,
     onCancel,
 }) {
     if (!show) return null;
 
+    const buttonClass = type === "danger" ? "btn-danger" : "btn-primary";
+
     return (
-        <div className="confirm-modal-overlay" onClick={onCancel}>
-            <div className="confirm-modal" onClick={(e) => e.stopPropagation()}>
-                <div className={`confirm-modal-icon ${type}`}>
-                    {type === "danger" ? (
-                        <i className="bi bi-exclamation-triangle"></i>
-                    ) : (
-                        <i className="bi bi-question-circle"></i>
-                    )}
-                </div>
-
-                <div className="confirm-modal-title">{title}</div>
-                <div className="confirm-modal-message">{message}</div>
-
-                <div className="confirm-modal-actions">
-                    <button className="btn-cancel" onClick={onCancel}>
-                        {cancelText}
-                    </button>
-                    <button className="btn-confirm" onClick={onConfirm}>
-                        {confirmText}
-                    </button>
+        <div className="modal show fade d-block" tabIndex="-1" style={{ backgroundColor: "rgba(0,0,0,0.5)" }}>
+            <div className="modal-dialog modal-dialog-centered">
+                <div className="modal-content">
+                    <div className="modal-header border-0">
+                        <h5 className="modal-title fw-bold">{title}</h5>
+                        <button className="btn-close" onClick={onCancel}></button>
+                    </div>
+                    <div className="modal-body">
+                        <p className="text-muted mb-0">{message}</p>
+                    </div>
+                    <div className="modal-footer border-0">
+                        <button className="btn btn-outline-secondary" onClick={onCancel}>
+                            {cancelText}
+                        </button>
+                        <button className={`btn ${buttonClass}`} onClick={onConfirm}>
+                            {confirmText}
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>

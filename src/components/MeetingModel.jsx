@@ -1,160 +1,124 @@
 import { useState } from "react";
-import FormField from "./FormField";
-import RichTextEditor from "./RichTextEditor";
-import "../styles/components.css";
 
-export default function MeetingModal({
-    show,
-    onClose,
-    onSave,
-    companyName = "",
-}) {
-    const [form, setForm] = useState({
+export default function MeetingModal({ show, onClose, onSave, companyName = "" }) {
+    const [meeting, setMeeting] = useState({
         title: "",
         date: "",
-        duration: "30", // minutes
-        type: "online", // online, in-person
+        duration: 30,
+        type: "online",
         description: "",
-        organizer: "You", // In a real app, from auth user
     });
-
-    const [errors, setErrors] = useState({});
-
-    const handleChange = (e) => {
-        setForm({ ...form, [e.target.name]: e.target.value });
-    };
-
-    const validate = () => {
-        const newErrors = {};
-        if (!form.title.trim()) newErrors.title = "Meeting title is required";
-        if (!form.date) newErrors.date = "Date and time are required";
-
-        setErrors(newErrors);
-        return Object.keys(newErrors).length === 0;
-    };
-
-    const handleSubmit = () => {
-        if (validate()) {
-            onSave(form);
-            setForm({
-                title: "",
-                date: "",
-                duration: "30",
-                type: "online",
-                description: "",
-                organizer: "You",
-            });
-        }
-    };
 
     if (!show) return null;
 
+    const handleChange = (e) => {
+        const { name, value } = e.target;
+        setMeeting({ ...meeting, [name]: value });
+    };
+
+    const handleSave = () => {
+        if (meeting.title.trim() && meeting.date) {
+            onSave(meeting);
+            setMeeting({ title: "", date: "", duration: 30, type: "online", description: "" });
+        }
+    };
+
     return (
-        <div className="modal fade show d-block" style={{ background: "#00000080" }}>
+        <div className="modal show fade d-block" tabIndex="-1" style={{ backgroundColor: "rgba(0,0,0,0.5)" }}>
             <div className="modal-dialog modal-dialog-centered">
                 <div className="modal-content">
-                    <div className="modal-header">
-                        <h5 className="modal-title">
-                            <i className="bi bi-calendar-plus me-2"></i>
-                            Schedule Meeting
-                            {companyName && <span className="text-muted ms-2">with {companyName}</span>}
-                        </h5>
+                    <div className="modal-header border-0">
+                        <h5 className="modal-title fw-bold">Schedule Meeting</h5>
                         <button className="btn-close" onClick={onClose}></button>
                     </div>
-
                     <div className="modal-body">
-                        <FormField
-                            label="Meeting Title"
-                            name="title"
-                            value={form.title}
-                            onChange={handleChange}
-                            placeholder="e.g., Product Demo, Contract Review"
-                            required
-                            error={errors.title}
-                        />
-
-                        <div className="row">
-                            <div className="col-md-7">
-                                <FormField
-                                    label="Date & Time"
-                                    name="date"
+                        <div className="mb-3">
+                            <label className="form-label">Meeting Title <span className="text-danger">*</span></label>
+                            <input
+                                type="text"
+                                name="title"
+                                className="form-control"
+                                placeholder="Enter meeting title"
+                                value={meeting.title}
+                                onChange={handleChange}
+                            />
+                        </div>
+                        <div className="row g-3 mb-3">
+                            <div className="col-md-6">
+                                <label className="form-label">Date & Time <span className="text-danger">*</span></label>
+                                <input
                                     type="datetime-local"
-                                    value={form.date}
+                                    name="date"
+                                    className="form-control"
+                                    value={meeting.date}
                                     onChange={handleChange}
-                                    required
-                                    error={errors.date}
                                 />
                             </div>
-                            <div className="col-md-5">
-                                <div className="form-field">
-                                    <label className="form-label">Duration</label>
-                                    <select
-                                        className="form-select"
-                                        name="duration"
-                                        value={form.duration}
-                                        onChange={handleChange}
-                                    >
-                                        <option value="15">15 min</option>
-                                        <option value="30">30 min</option>
-                                        <option value="45">45 min</option>
-                                        <option value="60">1 hour</option>
-                                        <option value="90">1.5 hours</option>
-                                        <option value="120">2 hours</option>
-                                    </select>
-                                </div>
+                            <div className="col-md-6">
+                                <label className="form-label">Duration (minutes)</label>
+                                <select
+                                    name="duration"
+                                    className="form-select"
+                                    value={meeting.duration}
+                                    onChange={handleChange}
+                                >
+                                    <option value="15">15 min</option>
+                                    <option value="30">30 min</option>
+                                    <option value="45">45 min</option>
+                                    <option value="60">1 hour</option>
+                                    <option value="90">1.5 hours</option>
+                                    <option value="120">2 hours</option>
+                                </select>
                             </div>
                         </div>
-
-                        <div className="form-field">
+                        <div className="mb-3">
                             <label className="form-label">Meeting Type</label>
                             <div className="d-flex gap-3">
                                 <div className="form-check">
                                     <input
-                                        className="form-check-input"
                                         type="radio"
                                         name="type"
                                         value="online"
-                                        checked={form.type === "online"}
+                                        className="form-check-input"
+                                        checked={meeting.type === "online"}
                                         onChange={handleChange}
-                                        id="type-online"
                                     />
-                                    <label className="form-check-label" htmlFor="type-online">
-                                        <i className="bi bi-camera-video me-1"></i>
-                                        Online Meeting
-                                    </label>
+                                    <label className="form-check-label">Online</label>
                                 </div>
                                 <div className="form-check">
                                     <input
-                                        className="form-check-input"
                                         type="radio"
                                         name="type"
                                         value="in-person"
-                                        checked={form.type === "in-person"}
+                                        className="form-check-input"
+                                        checked={meeting.type === "in-person"}
                                         onChange={handleChange}
-                                        id="type-person"
                                     />
-                                    <label className="form-check-label" htmlFor="type-person">
-                                        <i className="bi bi-people me-1"></i>
-                                        In-Person
-                                    </label>
+                                    <label className="form-check-label">In-Person</label>
                                 </div>
                             </div>
                         </div>
-
-                        <RichTextEditor
-                            label="Agenda / Description"
-                            value={form.description}
-                            onChange={(val) => setForm({ ...form, description: val })}
-                            placeholder="Enter meeting agenda..."
-                        />
+                        <div className="mb-3">
+                            <label className="form-label">Description</label>
+                            <textarea
+                                name="description"
+                                className="form-control"
+                                rows="3"
+                                placeholder="Meeting agenda or notes..."
+                                value={meeting.description}
+                                onChange={handleChange}
+                            />
+                        </div>
                     </div>
-
-                    <div className="modal-footer">
+                    <div className="modal-footer border-0">
                         <button className="btn btn-outline-secondary" onClick={onClose}>
                             Cancel
                         </button>
-                        <button className="btn btn-primary" onClick={handleSubmit}>
-                            <i className="bi bi-calendar-check me-2"></i>
+                        <button
+                            className="btn btn-primary"
+                            onClick={handleSave}
+                            disabled={!meeting.title.trim() || !meeting.date}
+                        >
                             Schedule Meeting
                         </button>
                     </div>

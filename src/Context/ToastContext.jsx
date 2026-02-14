@@ -1,58 +1,75 @@
 import { createContext, useContext, useState, useCallback } from "react";
-import "../styles/toast.css";
 
 const ToastContext = createContext();
-
-export function useToast() {
-    return useContext(ToastContext);
-}
 
 export function ToastProvider({ children }) {
     const [toasts, setToasts] = useState([]);
 
-    const addToast = useCallback((message, type = "success", duration = 4000) => {
-        const id = Date.now() + Math.random();
+    const addToast = useCallback((message, type = "info") => {
+        const id = Date.now();
         setToasts((prev) => [...prev, { id, message, type }]);
-
         setTimeout(() => {
             setToasts((prev) => prev.filter((t) => t.id !== id));
-        }, duration);
+        }, 3000);
     }, []);
 
-    const removeToast = useCallback((id) => {
-        setToasts((prev) => prev.filter((t) => t.id !== id));
-    }, []);
-
-    const success = (message) => addToast(message, "success");
-    const error = (message) => addToast(message, "error");
-    const info = (message) => addToast(message, "info");
-    const warning = (message) => addToast(message, "warning");
+    const success = useCallback((message) => addToast(message, "success"), [addToast]);
+    const error = useCallback((message) => addToast(message, "error"), [addToast]);
+    const info = useCallback((message) => addToast(message, "info"), [addToast]);
+    const warning = useCallback((message) => addToast(message, "warning"), [addToast]);
 
     return (
-        <ToastContext.Provider value={{ addToast, success, error, info, warning }}>
+        <ToastContext.Provider value={{ success, error, info, warning }}>
             {children}
-
-            {/* Toast Container */}
-            <div className="toast-container">
+            <div
+                style={{
+                    position: "fixed",
+                    bottom: 20,
+                    right: 20,
+                    zIndex: 9999,
+                    display: "flex",
+                    flexDirection: "column-reverse",
+                    gap: 10,
+                }}
+            >
                 {toasts.map((toast) => (
                     <div
                         key={toast.id}
-                        className={`toast-item toast-${toast.type}`}
-                        onClick={() => removeToast(toast.id)}
+                        style={{
+                            padding: "12px 20px",
+                            borderRadius: 8,
+                            color: "#fff",
+                            fontWeight: 500,
+                            boxShadow: "0 4px 12px rgba(0,0,0,0.15)",
+                            animation: "slideIn 0.3s ease",
+                            background:
+                                toast.type === "success"
+                                    ? "#10b981"
+                                    : toast.type === "error"
+                                        ? "#ef4444"
+                                        : toast.type === "warning"
+                                            ? "#f59e0b"
+                                            : "#3b82f6",
+                        }}
                     >
-                        <div className="toast-icon">
-                            {toast.type === "success" && <i className="bi bi-check-circle-fill"></i>}
-                            {toast.type === "error" && <i className="bi bi-x-circle-fill"></i>}
-                            {toast.type === "info" && <i className="bi bi-info-circle-fill"></i>}
-                            {toast.type === "warning" && <i className="bi bi-exclamation-triangle-fill"></i>}
-                        </div>
-                        <span className="toast-message">{toast.message}</span>
-                        <button className="toast-close" onClick={() => removeToast(toast.id)}>
-                            <i className="bi bi-x"></i>
-                        </button>
+                        {toast.message}
                     </div>
                 ))}
             </div>
+            <style>{`
+        @keyframes slideIn {
+          from { transform: translateY(20px); opacity: 0; }
+          to { transform: translateY(0); opacity: 1; }
+        }
+      `}</style>
         </ToastContext.Provider>
     );
+}
+
+export function useToast() {
+    const context = useContext(ToastContext);
+    if (!context) {
+        throw new Error("useToast must be used within a ToastProvider");
+    }
+    return context;
 }
