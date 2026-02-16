@@ -1,4 +1,7 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { ToastProvider } from "./Context/ToastContext";
+import { NotificationProvider } from "./Context/NotificationContext";
+
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Dashboard from "./pages/Dashboard";
@@ -6,6 +9,8 @@ import Leads from "./pages/Leads/activity/Leads";
 import LeadsProfile from "./pages/Leads/activity/LeadsProfile";
 import ProtectedRoute from "./routes/ProtectedRoute";
 import ForgotPassword from "./pages/ForgotPassword";
+
+import "./styles/components.css";
 
 export default function App() {
   return (
