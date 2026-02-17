@@ -35,7 +35,7 @@ function SidebarContent({ onItemClick }) {
       <List>
         {menu.map((item, i) => {
           const Icon = item.icon;
-          const isActive = location.pathname.startsWith(item.path);
+          const isActive = active === i;
 
           return (
             <ListItem

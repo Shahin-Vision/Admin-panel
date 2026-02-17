@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useMediaQuery } from "@mui/material";
 
 import "../styles/dashboard.css";
 import Sidebar from "../components/Sidebar";
@@ -12,6 +13,7 @@ import PaymentsOutlinedIcon from "@mui/icons-material/PaymentsOutlined";
 import { Briefcase, Profile2User } from "iconsax-react";
 
 export default function Dashboard() {
+  const isMobile = useMediaQuery("(max-width:900px)");
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   return (
