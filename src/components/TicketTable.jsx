@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
-export default function TicketTable({tickets,onDelete,onEdit}) {
-const navigate=useNavigate();
+export default function TicketTable({ tickets, onDelete, onEdit }) {
+  const navigate = useNavigate();
   return (
     <>
       <table className="ticket-table">
@@ -20,10 +20,10 @@ const navigate=useNavigate();
         <tbody>
           {tickets.map((ticket) => (
             <tr key={ticket.id}
-                  onClick={() =>
-    navigate(`/tickets/${ticket.id}`, { state: { ticket } })
-  }
-  style={{ cursor: "pointer" }}>
+              onClick={() =>
+                navigate(`/tickets/${ticket.id}`, { state: { ticket } })
+              }
+              style={{ cursor: "pointer" }}>
               <td><input type="checkbox" /></td>
               <td>{ticket.name}</td>
               <td>{ticket.status}</td>
@@ -32,31 +32,31 @@ const navigate=useNavigate();
               <td>{ticket.owner}</td>
               <td>{ticket.createdAt}</td>
               <td className="actions">
-  <span
-  onClick={(e) => {
-    e.stopPropagation();
-    onEdit(ticket);
-  }}
->
-  ✏️
-</span>
+                <span
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onEdit(ticket);
+                  }}
+                >
+                  ✏️
+                </span>
 
-<span
-  onClick={(e) => {
-    e.stopPropagation();
-    onDelete(ticket.id);
-  }}
->
-  🗑️
-</span>
-</td>
+                <span
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onDelete(ticket.id);
+                  }}
+                >
+                  🗑️
+                </span>
+              </td>
 
             </tr>
           ))}
         </tbody>
       </table>
 
-      
+
     </>
   );
 }

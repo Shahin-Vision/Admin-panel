@@ -400,6 +400,22 @@ body {
 .dark-mode .team-table th,
 .dark-mode .team-table td {
     background: var(--bg-card);
+    border-color: var(--table-border);
+    color: var(--text-primary);
+}
+
+.dark-mode .team-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--card-shadow);
+}
+
+.dark-mode .team-card-header h6 {
+    color: var(--text-primary);
+}
+
+.dark-mode .team-table th {
+    color: var(--text-secondary);
 }
 
 /* =======================
@@ -669,6 +685,38 @@ body {
 }
 
 /* Lead Profile Cards */
+.dark-mode .leads-header-text {
+    color: var(--text-primary);
+}
+
+.dark-mode .leads-search-container {
+    background: var(--bg-card);
+    border-color: var(--border-color);
+}
+
+.dark-mode .leads-table-card {
+    background: var(--bg-card);
+}
+
+.dark-mode .leads-table-header {
+    background: var(--table-header-bg);
+}
+
+.dark-mode .leads-table-th {
+    color: var(--text-secondary);
+}
+
+.dark-mode .leads-pagination {
+    background: var(--bg-card);
+    border-top-color: var(--border-color);
+}
+
+.dark-mode .leads-filter-input {
+    background: var(--bg-input);
+    border-color: var(--border-color);
+    color: var(--text-primary);
+}
+
 .dark-mode .lead-info-card,
 .dark-mode .lead-detail-card {
     background: var(--bg-card);

@@ -197,7 +197,7 @@ export default function Leads() {
 
                     <div className="d-flex justify-content-between align-items-center mb-4">
                         <div>
-                            <h4 className="fw-bold mb-1" style={{ color: "#1e293b" }}>
+                            <h4 className="fw-bold mb-1 leads-header-text">
                                 <i className="bi bi-people-fill me-2" style={{ color: "#6366f1" }}></i>
                                 Leads
                             </h4>
@@ -256,14 +256,7 @@ export default function Leads() {
                     </div>
 
 
-                    <div
-                        className="d-flex justify-content-between align-items-center mb-3 p-3"
-                        style={{
-                            background: "#f8fafc",
-                            borderRadius: "12px",
-                            border: "1px solid #e2e8f0"
-                        }}
-                    >
+                    <div className="d-flex justify-content-between align-items-center mb-3 p-3 leads-search-container">
                         <div className="position-relative" style={{ maxWidth: 320 }}>
                             <i className="bi bi-search position-absolute" style={{ left: "12px", top: "50%", transform: "translateY(-50%)", color: "#94a3b8" }}></i>
                             <input
@@ -363,24 +356,10 @@ export default function Leads() {
                     </div>
 
 
-                    <div
-                        className="card border-0 shadow-sm"
-                        style={{
-                            flex: 1,
-                            display: "flex",
-                            flexDirection: "column",
-                            overflow: "hidden",
-                            borderRadius: "16px"
-                        }}
-                    >
+                    <div className="card border-0 shadow-sm leads-table-card">
                         <div style={{ flex: 1, display: "flex", flexDirection: "column" }}>
                             <table className="table align-middle mb-0" style={{ height: "100%", tableLayout: "fixed" }}>
-                                <thead style={{
-                                    position: "sticky",
-                                    top: 0,
-                                    zIndex: 1,
-                                    background: "linear-gradient(135deg, #f8fafc, #f1f5f9)"
-                                }}>
+                                <thead className="leads-table-header">
                                     <tr>
                                         <th style={{ width: 40, padding: "10px 12px" }}>
                                             <input
@@ -391,14 +370,14 @@ export default function Leads() {
                                                 style={{ cursor: "pointer" }}
                                             />
                                         </th>
-                                        <th style={{ color: "#475569", fontWeight: "600", fontSize: "13px", textTransform: "uppercase", letterSpacing: "0.5px" }}>Name</th>
-                                        <th style={{ color: "#475569", fontWeight: "600", fontSize: "13px", textTransform: "uppercase", letterSpacing: "0.5px" }}>Email</th>
-                                        <th style={{ color: "#475569", fontWeight: "600", fontSize: "13px", textTransform: "uppercase", letterSpacing: "0.5px" }}>Phone</th>
-                                        <th style={{ color: "#475569", fontWeight: "600", fontSize: "13px", textTransform: "uppercase", letterSpacing: "0.5px" }}>City</th>
-                                        <th style={{ color: "#475569", fontWeight: "600", fontSize: "13px", textTransform: "uppercase", letterSpacing: "0.5px" }}>Status</th>
-                                        <th style={{ color: "#475569", fontWeight: "600", fontSize: "13px", textTransform: "uppercase", letterSpacing: "0.5px" }}>Owner</th>
-                                        <th style={{ color: "#475569", fontWeight: "600", fontSize: "13px", textTransform: "uppercase", letterSpacing: "0.5px" }}>Created</th>
-                                        <th style={{ color: "#475569", fontWeight: "600", fontSize: "13px", textTransform: "uppercase", letterSpacing: "0.5px" }}>Actions</th>
+                                        <th className="leads-table-th">Name</th>
+                                        <th className="leads-table-th">Email</th>
+                                        <th className="leads-table-th">Phone</th>
+                                        <th className="leads-table-th">City</th>
+                                        <th className="leads-table-th">Status</th>
+                                        <th className="leads-table-th">Owner</th>
+                                        <th className="leads-table-th">Created</th>
+                                        <th className="leads-table-th">Actions</th>
                                     </tr>
                                 </thead>
 
@@ -557,13 +536,7 @@ export default function Leads() {
                         </div>
 
 
-                        <div
-                            className="d-flex justify-content-between align-items-center py-3 px-4"
-                            style={{
-                                background: "#f8fafc",
-                                borderTop: "1px solid #e2e8f0"
-                            }}
-                        >
+                        <div className="d-flex justify-content-between align-items-center py-3 px-4 leads-pagination">
                             <span style={{ color: "#64748b", fontSize: "13px" }}>
                                 Showing <strong>{paginated.length > 0 ? start + 1 : 0}</strong> - <strong>{Math.min(start + perPage, filtered.length)}</strong> of <strong>{filtered.length}</strong> leads
                             </span>

@@ -19,13 +19,24 @@ export default function Register() {
     country: "",
   });
 
+  const [errors, setErrors] = useState({});
+
+  const validate = () => {
+    let newErrors = {};
+    if (!form.firstName.trim()) newErrors.firstName = "First Name is required";
+    if (!form.lastName.trim()) newErrors.lastName = "Last Name is required";
+    if (!form.email.trim()) newErrors.email = "Email is required";
+    else if (!/\S+@\S+\.\S+/.test(form.email)) newErrors.email = "Email is invalid";
+    if (!form.password) newErrors.password = "Password is required";
+    if (form.password !== form.confirmPassword) newErrors.confirmPassword = "Passwords do not match";
+
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
+
   const submit = (e) => {
     e.preventDefault();
-
-    if (form.password !== form.confirmPassword) {
-      setError("Passwords do not match");
-      return;
-    }
+    if (!validate()) return;
 
     const res = registerUser(form);
 
@@ -46,40 +57,50 @@ export default function Register() {
 
         <form onSubmit={submit} className="row g-3">
           <div className="col-md-6">
+            <label className="form-label small fw-medium">First Name <span className="text-danger">*</span></label>
             <input
-              className="form-control auth-input"
+              className={`form-control auth-input ${errors.firstName ? "is-invalid" : ""}`}
               placeholder="First Name"
               value={form.firstName}
-              onChange={(e) =>
-                setForm({ ...form, firstName: e.target.value })
-              }
+              onChange={(e) => {
+                setForm({ ...form, firstName: e.target.value });
+                if (errors.firstName) setErrors({ ...errors, firstName: "" });
+              }}
             />
+            {errors.firstName && <div className="text-danger small">{errors.firstName}</div>}
           </div>
 
           <div className="col-md-6">
+            <label className="form-label small fw-medium">Last Name <span className="text-danger">*</span></label>
             <input
-              className="form-control auth-input"
+              className={`form-control auth-input ${errors.lastName ? "is-invalid" : ""}`}
               placeholder="Last Name"
               value={form.lastName}
-              onChange={(e) =>
-                setForm({ ...form, lastName: e.target.value })
-              }
+              onChange={(e) => {
+                setForm({ ...form, lastName: e.target.value });
+                if (errors.lastName) setErrors({ ...errors, lastName: "" });
+              }}
             />
+            {errors.lastName && <div className="text-danger small">{errors.lastName}</div>}
           </div>
 
           <div className="col-md-6">
+            <label className="form-label small fw-medium">Email <span className="text-danger">*</span></label>
             <input
               type="email"
-              className="form-control auth-input"
+              className={`form-control auth-input ${errors.email ? "is-invalid" : ""}`}
               placeholder="Email"
               value={form.email}
-              onChange={(e) =>
-                setForm({ ...form, email: e.target.value })
-              }
+              onChange={(e) => {
+                setForm({ ...form, email: e.target.value });
+                if (errors.email) setErrors({ ...errors, email: "" });
+              }}
             />
+            {errors.email && <div className="text-danger small">{errors.email}</div>}
           </div>
 
           <div className="col-md-6">
+            <label className="form-label small fw-medium">Phone</label>
             <input
               className="form-control auth-input"
               placeholder="Phone"
@@ -91,6 +112,7 @@ export default function Register() {
           </div>
 
           <div className="col-md-6">
+            <label className="form-label small fw-medium">Company</label>
             <input
               className="form-control auth-input"
               placeholder="Company"
@@ -102,6 +124,7 @@ export default function Register() {
           </div>
 
           <div className="col-md-6">
+            <label className="form-label small fw-medium">Industry</label>
             <select
               className="form-select auth-input"
               value={form.industry}
@@ -117,30 +140,36 @@ export default function Register() {
           </div>
 
           <div className="col-md-6">
+            <label className="form-label small fw-medium">Password <span className="text-danger">*</span></label>
             <input
               type="password"
-              className="form-control auth-input"
+              className={`form-control auth-input ${errors.password ? "is-invalid" : ""}`}
               placeholder="Password"
               value={form.password}
-              onChange={(e) =>
-                setForm({ ...form, password: e.target.value })
-              }
+              onChange={(e) => {
+                setForm({ ...form, password: e.target.value });
+                if (errors.password) setErrors({ ...errors, password: "" });
+              }}
             />
+            {errors.password && <div className="text-danger small">{errors.password}</div>}
           </div>
 
           <div className="col-md-6">
+            <label className="form-label small fw-medium">Confirm Password <span className="text-danger">*</span></label>
             <input
               type="password"
-              className="form-control auth-input"
+              className={`form-control auth-input ${errors.confirmPassword ? "is-invalid" : ""}`}
               placeholder="Confirm Password"
               value={form.confirmPassword}
-              onChange={(e) =>
-                setForm({ ...form, confirmPassword: e.target.value })
-              }
+              onChange={(e) => {
+                setForm({ ...form, confirmPassword: e.target.value });
+                if (errors.confirmPassword) setErrors({ ...errors, confirmPassword: "" });
+              }}
             />
+            {errors.confirmPassword && <div className="text-danger small">{errors.confirmPassword}</div>}
           </div>
 
-           <div className="col-md-6">
+          <div className="col-md-6">
             <input
               className="form-control auth-input"
               placeholder="Country / Region"

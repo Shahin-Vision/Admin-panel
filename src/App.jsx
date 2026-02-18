@@ -8,6 +8,7 @@ import ProtectedRoute from "./routes/ProtectedRoute";
 import ForgotPassword from "./pages/ForgotPassword";
 import Tickets from "./pages/Tickets/Tickets"
 import TicketDetails from "./components/TicketDetails";
+import Profile from "./pages/Profile";
 
 export default function App() {
   return (
@@ -52,6 +53,14 @@ export default function App() {
           element={
             <ProtectedRoute>
               <TicketDetails />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/profile"
+          element={
+            <ProtectedRoute>
+              <Profile />
             </ProtectedRoute>
           }
         />

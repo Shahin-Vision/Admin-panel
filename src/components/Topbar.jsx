@@ -5,12 +5,24 @@ import { useNotifications } from "../Context/NotificationContext";
 import "../styles/topbar.css";
 
 export default function Topbar({ onMenuClick }) {
-  const user = {
-    name: "sulthan",
-    email: "sulthan@gmail.com",
+  const [user, setUser] = useState({
+    name: "User",
+    email: "",
     role: "Admin",
-    registeredAt: "12 Jan 2025",
-  };
+    registeredAt: "",
+  });
+
+  useEffect(() => {
+    const loggedUser = JSON.parse(localStorage.getItem("crm_logged_user"));
+    if (loggedUser) {
+      setUser({
+        name: `${loggedUser.firstName} ${loggedUser.lastName}`,
+        email: loggedUser.email,
+        role: loggedUser.role || "Admin",
+        registeredAt: loggedUser.registeredAt || "N/A",
+      });
+    }
+  }, []);
 
   const firstLetter = user.name.charAt(0).toUpperCase();
   const [open, setOpen] = useState(false);
@@ -31,8 +43,25 @@ export default function Topbar({ onMenuClick }) {
       }
     };
     document.addEventListener("mousedown", handleClickOutside);
-    return () =>
-      document.removeEventListener("mousedown", handleClickOutside);
+    document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  // Listen for user updates from Profile page
+  useEffect(() => {
+    const updateUser = () => {
+      const loggedUser = JSON.parse(localStorage.getItem("crm_logged_user"));
+      if (loggedUser) {
+        setUser({
+          name: `${loggedUser.firstName} ${loggedUser.lastName}`,
+          email: loggedUser.email,
+          role: loggedUser.role || "Admin",
+          registeredAt: loggedUser.registeredAt || "N/A",
+        });
+      }
+    };
+
+    window.addEventListener("userUpdated", updateUser);
+    return () => window.removeEventListener("userUpdated", updateUser);
   }, []);
 
   const handleLogout = () => {
@@ -279,6 +308,11 @@ export default function Topbar({ onMenuClick }) {
                   <strong>Registered:</strong> {user.registeredAt}
                 </p>
               </div>
+
+              <button className="view-profile-btn" onClick={() => { setOpen(false); navigate("/profile"); }}>
+                <i className="bi bi-person"></i>
+                View Profile
+              </button>
 
               <button className="logout-btn" onClick={handleLogout}>
                 <i className="bi bi-box-arrow-right"></i>

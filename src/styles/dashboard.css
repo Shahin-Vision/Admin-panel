@@ -214,7 +214,8 @@
   height: 100vh;
   display: flex;
   flex-direction: column;
-  overflow: hidden;
+  overflow-y: auto;
+  overflow-x: hidden;
 }
 
 @media (max-width: 900px) {
@@ -249,20 +250,7 @@
 /* =======================
    TABLE
 ======================= */
-.team-table {
-  width: 100%;
-  border-collapse: separate;
-  border-spacing: 0 10px;
-}
 
-.export-btn {
-  border: 1px solid #6c63ff;
-  color: #6c63ff;
-  background: transparent;
-  padding: 6px 14px;
-  border-radius: 8px;
-  cursor: pointer;
-}
 
 /* =======================
    RESPONSIVE

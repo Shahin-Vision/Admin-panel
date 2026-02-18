@@ -16,24 +16,33 @@ export default function Profile() {
   const [isEditing, setIsEditing] = useState(false);
   // Initial dummy state, will be overwritten by useEffect
   const [user, setUser] = useState({
-    firstName: "alex",
-    lastName: "joy",
-    email: "alex@gmail.com",
-    phone: "1230",
-    company: "kie",
-    industry: "IT",
-    country: "w2"
+    firstName: "",
+    lastName: "",
+    email: "",
+    phone: "",
+    company: "",
+    industry: "",
+    country: "",
+    role: "",
+    registeredAt: ""
   });
 
   const [editForm, setEditForm] = useState(user);
   const [errors, setErrors] = useState({});
 
   useEffect(() => {
-    const loggedUser = JSON.parse(localStorage.getItem("crm_logged_user"));
-    if (loggedUser) {
-      setUser(loggedUser);
-      setEditForm(loggedUser);
-    }
+    const loadUser = () => {
+      const loggedUser = JSON.parse(localStorage.getItem("crm_logged_user"));
+      if (loggedUser) {
+        setUser(loggedUser);
+        setEditForm(loggedUser);
+      }
+    };
+
+    loadUser();
+
+    window.addEventListener("userUpdated", loadUser);
+    return () => window.removeEventListener("userUpdated", loadUser);
   }, []);
 
   const [passwordForm, setPasswordForm] = useState({
@@ -364,6 +373,14 @@ export default function Profile() {
                 <div className="col-md-3 mb-4">
                   <span style={labelStyle}>Country</span>
                   <div style={valueStyle}>{user.country}</div>
+                </div>
+                <div className="col-md-3 mb-4">
+                  <span style={labelStyle}>Role</span>
+                  <div style={valueStyle}>{user.role || "User"}</div>
+                </div>
+                <div className="col-md-3 mb-4">
+                  <span style={labelStyle}>Registered</span>
+                  <div style={valueStyle}>{user.registeredAt || "N/A"}</div>
                 </div>
               </div>
             )}
