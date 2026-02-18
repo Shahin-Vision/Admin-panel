@@ -15,6 +15,7 @@ import { Briefcase, Profile2User } from "iconsax-react";
 export default function Dashboard() {
   const isMobile = useMediaQuery("(max-width:900px)");
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [activeFilter, setActiveFilter] = useState("Monthly");
 
   return (
     <>
@@ -101,13 +102,42 @@ export default function Dashboard() {
                 <div className="card sales-card">
                   <div className="card-header sales-header">
                     <h6>Sales Reports</h6>
-                    <div className="sales-filter">
-                      Monthly <i className="bi bi-chevron-down"></i>
+                    <div className="dropdown">
+                      <button
+                        className="btn btn-sm btn-light dropdown-toggle d-flex align-items-center gap-2"
+                        type="button"
+                        id="salesFilterDropdown"
+                        data-bs-toggle="dropdown"
+                        aria-expanded="false"
+                        style={{ backgroundColor: '#f8f9fa', border: '1px solid #e2e8f0', color: '#64748b', fontWeight: 500, padding: '6px 12px', borderRadius: '6px' }}
+                      >
+                        {activeFilter}
+                      </button>
+                      <ul className="dropdown-menu dropdown-menu-end shadow-sm border-0 p-2" aria-labelledby="salesFilterDropdown">
+                        <li>
+                          <button
+                            className="dropdown-item rounded-2 mb-1"
+                            onClick={() => setActiveFilter("Monthly")}
+                            style={activeFilter === "Monthly" ? { backgroundColor: "#eef2ff", color: "#6366f1", fontWeight: "600" } : {}}
+                          >
+                            Monthly
+                          </button>
+                        </li>
+                        <li>
+                          <button
+                            className="dropdown-item rounded-2"
+                            onClick={() => setActiveFilter("Yearly")}
+                            style={activeFilter === "Yearly" ? { backgroundColor: "#eef2ff", color: "#6366f1", fontWeight: "600" } : {}}
+                          >
+                            Yearly
+                          </button>
+                        </li>
+                      </ul>
                     </div>
                   </div>
 
                   <div className="sales-chart">
-                    <SalesChart />
+                    <SalesChart filter={activeFilter} />
                   </div>
                 </div>
               </div>

@@ -8,21 +8,32 @@ export default function LeadModal({
     setForm,
     isEdit,
 }) {
+    const [errors, setErrors] = useState({});
+
+    const validate = () => {
+        let newErrors = {};
+        if (!form.name.trim()) newErrors.name = "Lead Name is required";
+        if (form.email && !/\S+@\S+\.\S+/.test(form.email)) newErrors.email = "Email is invalid";
+        setErrors(newErrors);
+        return Object.keys(newErrors).length === 0;
+    };
+
+    const handleSubmit = () => {
+        if (!validate()) return;
+        onSave();
+    };
+
     if (!show) return null;
 
     const handleChange = (e) => {
         const { name, value } = e.target;
         setForm({ ...form, [name]: value });
+        if (errors[name]) setErrors({ ...errors, [name]: "" });
     };
 
     const handleFileUpload = (e) => {
         const files = Array.from(e.target.files);
         setForm({ ...form, attachments: files });
-    };
-
-    const handleSubmit = () => {
-        if (!form.name.trim()) return;
-        onSave();
     };
 
     return (
@@ -104,11 +115,12 @@ export default function LeadModal({
                             <input
                                 type="text"
                                 name="name"
-                                className="form-control"
+                                className={`form-control ${errors.name ? "is-invalid" : ""}`}
                                 placeholder="Enter lead name"
                                 value={form.name}
                                 onChange={handleChange}
                             />
+                            {errors.name && <div className="text-danger small">{errors.name}</div>}
                         </div>
 
                         <div className="col-md-6">
@@ -116,11 +128,12 @@ export default function LeadModal({
                             <input
                                 type="email"
                                 name="email"
-                                className="form-control"
+                                className={`form-control ${errors.email ? "is-invalid" : ""}`}
                                 placeholder="lead@example.com"
                                 value={form.email}
                                 onChange={handleChange}
                             />
+                            {errors.email && <div className="text-danger small">{errors.email}</div>}
                         </div>
 
                         <div className="col-md-6">
@@ -270,7 +283,6 @@ export default function LeadModal({
                     <button
                         className="btn btn-primary"
                         onClick={handleSubmit}
-                        disabled={!form.name.trim()}
                     >
                         <i className={`bi ${isEdit ? 'bi-check-lg' : 'bi-plus-lg'} me-1`}></i>
                         {isEdit ? "Update Lead" : "Create Lead"}

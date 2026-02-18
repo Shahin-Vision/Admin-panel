@@ -31,6 +31,16 @@ export const registerUser = (data) => {
     password,
     firstName: data.firstName,
     lastName: data.lastName,
+    phone: data.phone || "",
+    company: data.company || "",
+    industry: data.industry || "",
+    country: data.country || "",
+    role: "Admin", // Default role
+    registeredAt: new Date().toLocaleDateString("en-GB", {
+      day: "numeric",
+      month: "short",
+      year: "numeric"
+    })
   };
 
   users.push(user);

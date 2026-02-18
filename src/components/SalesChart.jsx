@@ -1,28 +1,42 @@
 import { BarChart, Bar, XAxis, YAxis, ResponsiveContainer } from "recharts";
 
 
-const data = [
-  { month: "Jan", front: 400, back: 700 },
-  { month: "Feb", front: 200, back: 1100 },
-  { month: "Mar", front: 300, back: 500 },
-  { month: "Apr", front: 450, back: 800 },
-  { month: "May", front: 200, back: 1100 },
-  { month: "Jun", front: 220, back: 600 },
-  { month: "Jul", front: 300, back: 600 },
-  { month: "Aug", front: 420, back: 1100 },
-  { month: "Sep", front: 800, back: 900 },
-  { month: "Oct", front: 420, back: 550 },
-  { month: "Nov", front: 550, back: 750 },
-  { month: "Dec", front: 400, back: 750 },
+const monthlyData = [
+  { label: "Jan", front: 4000, back: 7000 },
+  { label: "Feb", front: 2000, back: 9000 },
+  { label: "Mar", front: 3000, back: 5000 },
+  { label: "Apr", front: 4500, back: 8000 },
+  { label: "May", front: 2000, back: 9000 },
+  { label: "Jun", front: 2200, back: 6000 },
+  { label: "Jul", front: 3000, back: 6000 },
+  { label: "Aug", front: 4200, back: 10000 },
+  { label: "Sep", front: 8000, back: 9000 },
+  { label: "Oct", front: 4200, back: 5500 },
+  { label: "Nov", front: 5500, back: 7500 },
+  { label: "Dec", front: 4000, back: 7500 },
 ];
 
-export default function SalesChart() {
+const yearlyData = [
+  { label: "2021", front: 5000, back: 7000 },
+  { label: "2022", front: 6500, back: 8500 },
+  { label: "2023", front: 4200, back: 6000 },
+  { label: "2024", front: 8000, back: 10000 },
+  { label: "2025", front: 8500, back: 11000 },
+];
+
+export default function SalesChart({ filter = "Monthly" }) {
+  const data = filter === "Yearly" ? yearlyData : monthlyData;
+
+  const barSize = filter === "Yearly" ? 50 : 30;
+
   return (
     <ResponsiveContainer width="100%" height={280}>
       <BarChart
+        key={filter}
         data={data}
-        barGap={-40}
-        barCategoryGap={32}
+        barGap={-barSize}
+        barSize={barSize}
+        barCategoryGap="20%"
         margin={{ top: 20, right: 10, left: 10, bottom: 10 }}
       >
 
@@ -54,7 +68,7 @@ export default function SalesChart() {
 
 
         <XAxis
-          dataKey="month"
+          dataKey="label"
           axisLine={false}
           tickLine={false}
           tick={{ fontSize: 13, fill: "#475569" }}
@@ -63,8 +77,6 @@ export default function SalesChart() {
         <YAxis
           axisLine={false}
           tickLine={false}
-          ticks={[0, 200, 500, 1000]}
-          domain={[0, 1200]}
           tickFormatter={(v) => `$${v}`}
           tick={{ fontSize: 12, fill: "#64748b" }}
           width={50}
@@ -74,7 +86,6 @@ export default function SalesChart() {
         <Bar
           dataKey="back"
           fill="url(#stripePattern)"
-          barSize={40}
           radius={[4, 4, 1, 1]}
         />
 
@@ -82,7 +93,6 @@ export default function SalesChart() {
         <Bar
           dataKey="front"
           fill="url(#frontGradient)"
-          barSize={40}
           radius={[4, 4, 1, 1]}
         />
       </BarChart>

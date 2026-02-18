@@ -149,3 +149,43 @@
 .modal-container {
   animation: slideInRight 0.3s ease;
 }
+
+/* Leads Page Styles for Dark Mode Compatibility */
+.leads-header-text {
+  color: #1e293b;
+}
+
+.leads-search-container {
+  background: #f8fafc;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+}
+
+.leads-table-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 16px;
+  background-color: white;
+}
+
+.leads-table-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+}
+
+.leads-table-th {
+  color: #475569;
+  font-weight: 600;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.leads-pagination {
+  background: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+}

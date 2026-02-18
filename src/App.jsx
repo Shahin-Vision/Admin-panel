@@ -6,6 +6,9 @@ import Leads from "./pages/Leads/activity/Leads";
 import LeadsProfile from "./pages/Leads/activity/LeadsProfile";
 import ProtectedRoute from "./routes/ProtectedRoute";
 import ForgotPassword from "./pages/ForgotPassword";
+import Tickets from "./pages/Tickets/Tickets"
+import TicketDetails from "./components/TicketDetails";
+import Profile from "./pages/Profile";
 
 export default function App() {
   return (
@@ -37,6 +40,31 @@ export default function App() {
             </ProtectedRoute>
           }
         />
+        <Route
+          path="/tickets"
+          element={
+            <ProtectedRoute>
+              <Tickets />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/tickets/:id"
+          element={
+            <ProtectedRoute>
+              <TicketDetails />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/profile"
+          element={
+            <ProtectedRoute>
+              <Profile />
+            </ProtectedRoute>
+          }
+        />
+
         <Route path="/forgot-password" element={<ForgotPassword />} />
       </Routes>
     </BrowserRouter>
