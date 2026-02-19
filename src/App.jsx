@@ -6,6 +6,8 @@ import Leads from "./pages/Leads/activity/Leads";
 import LeadsProfile from "./pages/Leads/activity/LeadsProfile";
 import ProtectedRoute from "./routes/ProtectedRoute";
 import ForgotPassword from "./pages/ForgotPassword";
+import Deals from "./pages/Deals/Deals";
+import DealDetails from "./pages/Deals/DealDetails";
 import Tickets from "./pages/Tickets/Tickets"
 import TicketDetails from "./components/TicketDetails";
 import Profile from "./pages/Profile";
@@ -39,6 +41,22 @@ export default function App() {
               <LeadsProfile />
             </ProtectedRoute>
           }
+        />
+        <Route 
+          path="/deals" 
+          element={
+            <ProtectedRoute>
+              <Deals />
+            </ProtectedRoute>
+          } 
+        />
+        <Route 
+          path="/deals/:id" 
+          element={
+            <ProtectedRoute>
+              <DealDetails />
+            </ProtectedRoute>
+          } 
         />
         <Route
           path="/tickets"
