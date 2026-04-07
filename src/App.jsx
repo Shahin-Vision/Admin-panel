@@ -11,6 +11,7 @@ import DealDetails from "./pages/Deals/DealDetails";
 import Tickets from "./pages/Tickets/Tickets"
 import TicketDetails from "./components/TicketDetails";
 import Profile from "./pages/Profile";
+import Companies from "./pages/Companies/Companies";
 
 export default function App() {
   return (
@@ -55,6 +56,14 @@ export default function App() {
           element={
             <ProtectedRoute>
               <DealDetails />
+            </ProtectedRoute>
+          } 
+        />
+        <Route 
+          path="/companies" 
+          element={
+            <ProtectedRoute>
+              <Companies />
             </ProtectedRoute>
           } 
         />
